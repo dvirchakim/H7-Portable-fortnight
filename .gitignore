@@ -15,3 +15,6 @@ fp-info-cache
 *.lck
 # vendor drawing (Hirose copyright): get it from hirose.com, product DF40HC(3.5)-80DS-0.4V(51)
 docs/DF40HC_3.5_80DS_drawing.pdf
+# simulation work files (scripts/sim/run_all.py rebuilds them); summary.txt is kept
+out/sim/*
+!out/sim/summary.txt

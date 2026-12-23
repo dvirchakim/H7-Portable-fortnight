@@ -4,7 +4,7 @@ F.Cu    pad/via-trace    DIFFERENT nets                0       18    0.106
 F.Cu    pad/via-pad/via  DIFFERENT nets                0        1    0.130
 F.Cu    pad/via-pad/via  same net                      0        0        -
 B.Cu    trace-trace      DIFFERENT nets                0        3    0.129
-B.Cu    pad/via-trace    DIFFERENT nets                0       12    0.100
+B.Cu    pad/via-trace    DIFFERENT nets                0       15    0.100
 B.Cu    pad/via-pad/via  DIFFERENT nets                0        0        -
 B.Cu    pad/via-pad/via  same net                      0        0        -
 In1.Cu  trace-trace      DIFFERENT nets                0        0        -
@@ -86,6 +86,7 @@ B.Cu trace-trace DIFF gap 0.129: track SDC_D2 (54.62,24.93)-(56.36,23.19)  |  tr
 B.Cu pad/via-trace DIFF gap 0.100: R3-2 GND (14.60,22.69)  |  track BUCK_FB (14.50,21.95)-(14.05,22.40)
 B.Cu pad/via-trace DIFF gap 0.103: U6-4 CAN1_RX (22.02,21.09)  |  track +3V3 (22.70,22.02)-(24.02,20.70)
 B.Cu pad/via-trace DIFF gap 0.106: R7-2 CAN_TERM (22.91,27.40)  |  track CANH (22.06,27.40)-(25.83,23.64)
+B.Cu pad/via-trace DIFF gap 0.109: R16-1 VBAT (13.52,8.08)  |  track UART1_RX (12.36,7.54)-(14.40,5.50)
 B.Cu pad/via-trace DIFF gap 0.129: C8-2 GND (10.35,32.60)  |  track +5V (8.45,32.60)-(9.35,33.50)
 B.Cu pad/via-trace DIFF gap 0.129: U1-4  (5.90,13.29)  |  track BUCK_EN (6.88,12.67)-(6.88,14.56)
 B.Cu pad/via-trace DIFF gap 0.129: J11-3 SDC_CMD (64.45,20.91)  |  track +3V3 (65.25,20.75)-(66.86,22.36)
@@ -95,6 +96,8 @@ B.Cu pad/via-trace DIFF gap 0.134: J11-10 GND (54.60,25.74)  |  track SDC_D2 (54
 B.Cu pad/via-trace DIFF gap 0.136: U2-4  (25.64,12.05)  |  track SDC_D0 (53.65,11.54)-(24.83,11.54)
 B.Cu pad/via-trace DIFF gap 0.137: C10-2 GND (24.98,15.60)  |  track +3V3_SENS (24.02,15.60)-(25.28,14.34)
 B.Cu pad/via-trace DIFF gap 0.139: via GND (41.86,11.10)  |  track SDC_D0 (53.65,11.54)-(24.83,11.54)
+B.Cu pad/via-trace DIFF gap 0.145: C28-2 GND (11.24,8.03)  |  track UART1_RX (12.36,7.54)-(14.40,5.50)
+B.Cu pad/via-trace DIFF gap 0.145: C28-2 GND (11.24,8.03)  |  track UART1_RX (12.36,9.60)-(12.36,7.54)
 In2.Cu trace-trace DIFF gap 0.129: track UART0_TX (20.87,14.28)-(13.41,6.83)  |  track UART0_RX (19.41,13.22)-(15.45,9.26)
 In2.Cu trace-trace DIFF gap 0.129: track UART0_TX (20.87,14.28)-(13.41,6.83)  |  track UART0_RX (19.41,19.50)-(19.41,13.22)
 In2.Cu trace-trace DIFF gap 0.129: track UART0_TX (20.87,14.28)-(13.41,6.83)  |  track UART0_RX (15.45,9.26)-(10.88,9.26)

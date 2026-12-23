@@ -244,6 +244,10 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
+        "pattern": "VBAT_DAMP"
+      },
+      {
+        "netclass": "Power",
         "pattern": "VBAT"
       },
       {

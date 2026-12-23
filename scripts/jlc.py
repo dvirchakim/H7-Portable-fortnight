@@ -37,6 +37,7 @@ LCSC = {                                 # BOM comment -> LCSC part (all prices 
                                              # 'processing difficult' (checked 2026-11-27: ICM-42670-P C3288646 $1.84
                                              #  fits the same pads; BMI270, ICM-42607, MPU-6500, IIM-42652 ...);
                                              #  ICM-42688-P C1850418 is $25, 11 in stock; cheap '42688' = HXY copies
+    'PE1206FRF470R2L': 'C723709',            # YAGEO 0.2 ohm 1 W 1206, plug-in damper (19.5k in stock 2026-12-24)
     'REF3125AIDBZR': 'C33297',               # TI 2.5 V series reference for ADC VREF+ (29.9k in stock 2026-11-15)
     'BMP581': 'C5362283',                    # Bosch barometer (R0.4, replaced the TE MS5607 C97627 on cost). JLCPCB
                                              #  rates every barometer it stocks 'Assembly Difficulty: High' (BMP581,

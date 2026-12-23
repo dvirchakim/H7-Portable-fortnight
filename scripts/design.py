@@ -129,15 +129,19 @@ B = 'Power 3-6S to 5V'
 tp(B, 'TP1', 'VBAT', TP30, 'VBAT', 'B', 2.3, 4.5)
 tp(B, 'TP2', 'GND', TP30, 'GND', 'B', 2.3, 13.6)
 two(B, 'D1', 'D', 'SMBJ26A', 'Diode_SMD:D_SMB', 'VBAT', 'GND', 'B', 9.6, 4.5, 0, 'SMBJ26A')
-two(B, 'C1', 'C', '10u 50V', C1206, 'VBAT', 'GND', 'B', 9.0, 7.9)
-two(B, 'C2', 'C', '10u 50V', C1206, 'VBAT', 'GND', 'B', 9.0, 10.3)
+two(B, 'C1', 'C', '10u 50V', C1206, 'VBAT', 'GND', 'B', 6.6, 9.5, 270)
+# Plug-in damper (R0.5): C2 + C28 sit behind R16, which soaks up the ringing between the battery leads and the
+# ceramics.  Without it a 5S/6S pack plugged straight into TP1/TP2 can take U1 past its 38 V limit (docs/simulation).
+two(B, 'R16', 'R', '0.2R 1W', 'Resistor_SMD:R_1206_3216Metric', 'VBAT', 'VBAT_DAMP', 'B', 13.52, 9.54, 270, 'PE1206FRF470R2L')
+two(B, 'C2', 'C', '10u 50V', C1206, 'VBAT_DAMP', 'GND', 'B', 8.92, 9.5, 90)
+two(B, 'C28', 'C', '10u 50V', C1206, 'VBAT_DAMP', 'GND', 'B', 11.24, 9.5, 90)
 two(B, 'C3', 'C', '100n 50V', C0603, 'VBAT', 'GND', 'B', 4.0, 17.1, 270)   # hot-loop cap beside U1 VIN/PGND
 part(B, 'U1', 'LMR33630ADDA', 'LMR33630ADDA', 'Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm',
      [('1', 'PGND'), ('2', 'VIN'), ('3', 'EN'), ('4', 'PG'), ('5', 'FB'), ('6', 'VCC'),
       ('7', 'BOOT'), ('8', 'SW'), ('9', 'AGND')],
      {1: 'GND', 2: 'VBAT', 3: 'BUCK_EN', 5: 'BUCK_FB', 6: 'BUCK_VCC', 7: 'BUCK_BOOT',
       8: 'BUCK_SW', 9: 'GND'}, 'B', 8.6, 15.2, 0, 'LMR33630ADDAR')
-two(B, 'R1', 'R', '100k', R0402, 'VBAT', 'BUCK_EN', 'B', 14.0, 12.4, 90)
+two(B, 'R1', 'R', '100k', R0402, 'VBAT', 'BUCK_EN', 'B', 13.96, 12.76, 90)
 two(B, 'C4', 'C', '1u', C0402, 'BUCK_VCC', 'GND', 'B', 14.0, 15.0, 90)
 two(B, 'C5', 'C', '100n', C0402, 'BUCK_BOOT', 'BUCK_SW', 'B', 14.0, 17.6, 90)
 two(B, 'L1', 'L', '6.8uH 3.5A', 'Inductor_SMD:L_Bourns_SRP5030T', 'BUCK_SW', '+5V_BUCK',
@@ -295,6 +299,6 @@ M2_HOLES = [(H7_X0 + x, H7_Y0 + y) for x in (2.03, H7_W - 2.03) for y in (2.03, 
 # ---------------------------------------------------------------- routing classes
 # GND and +5V are inner-layer planes (In1 / In2); everything else is Default (0.15 mm).
 NETCLASSES = {
-    'Power': ['VBAT', '+5V_BUCK', 'BUCK_SW'],
+    'Power': ['VBAT', 'VBAT_DAMP', '+5V_BUCK', 'BUCK_SW'],
     'Rail': ['+5V', 'GND', '+3V3', '+3V3_SENS', 'V_SDCARD', 'BUZZ_N'],
 }

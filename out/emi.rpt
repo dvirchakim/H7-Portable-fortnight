@@ -28,7 +28,7 @@ buck switch-node copper area                   19.0 mm2             OK
    SPI1_COPI    0.9 of  24.6 mm ( 4 %)
    S6           0.8 of   3.9 mm (20 %)
    signal copper on the plane layers (each track is a slot in that plane):
-   In2.Cu: 27 nets, 522 mm  (VBAT 58, UART1_TX 58, SDC_D3 44, UART3_RX 36, I2C0_SCL 31, UART1_CTS 28, NRST 24, UART0_TX 23)
+   In2.Cu: 27 nets, 523 mm  (VBAT 59, UART1_TX 58, SDC_D3 44, UART3_RX 36, I2C0_SCL 31, UART1_CTS 28, NRST 24, UART0_TX 23)
 
 2. FAST-SIGNAL VIAS: DISTANCE TO THE NEAREST DECOUPLING CAPACITOR (return path between planes)
    CAN1_TX    via (15.34, 19.17): nearest bypass cap C18 at 9.2 mm
@@ -60,7 +60,6 @@ buck switch-node copper area                   19.0 mm2             OK
    80 edge GND vias, largest gap 6.1 mm (lambda/20 at 1 GHz = 15 mm, at 3 GHz = 5 mm)
 
 5. BUCK CONVERTER (U1 LMR33630)
-   input cap C1: VIN pad 8.1 mm from U1 VIN, GND pad 7.5 mm from U1 GND
-   input cap C2: VIN pad 5.8 mm from U1 VIN, GND pad 5.2 mm from U1 GND
+   input cap C1: VIN pad 7.8 mm from U1 VIN, GND pad 4.7 mm from U1 GND
    input cap C3: VIN pad 2.0 mm from U1 VIN, GND pad 2.1 mm from U1 GND
    switch-node (BUCK_SW) copper: 19.0 mm2 (keep small: it is the antenna)

@@ -87,7 +87,7 @@
      that can fire on it are checked directly: pins not connected, dangling labels or flags,
      single-pin nets, duplicate references, and symbols that differ from `fc.kicad_sym`.
    - The script also compares every pad's net, value, footprint and schematic link with the PCB.
-   - **Result: 0 violations** (rev 0.4, re-run 2026-12-23). 80 symbols, 389 pins, 62 nets and 111 no-connect flags, and
+   - **Result: 0 violations** (rev 0.5, re-run 2026-12-24). 82 symbols, 393 pins, 63 nets and 111 no-connect flags, and
      the schematic and PCB agree pad for pad. A planted fault (one missing no-connect flag and
      one renamed label) is caught.
    - The check found that U4 and C14 had lost their schematic link, which is now fixed, and
@@ -111,8 +111,8 @@
 9. ~~Power stage hand review~~ **Done 2026-11-15**, against TI's LMR33630 layout guidance.
    - **Schematic:** pinout, VCC 1 µF, BOOT 100 nF and the EN pull-up are right. FB 51k/12k
      gives 5.25 V, about 4.85 V after D2, inside the H7's 4.1–6 V.
-   - **Input caps:** the 100 nF hot-loop cap C3 sits 1.9 mm from VIN/PGND. The 10 µF caps C1/C2
-     are about 6 mm away through the inner layer, which is acceptable at 400 kHz.
+   - **Input caps:** the 100 nF hot-loop cap C3 sits 1.9 mm from VIN/PGND. The 10 µF cap C1
+     is about 6 mm away through the inner layer, which is acceptable at 400 kHz.
    - **Fixed:**
      - U1's exposed pad had **no thermal vias**. It now has 4 GND vias, 0.2 mm drill, into the
        In1 ground plane. The top row would hit the inner-layer battery track.
@@ -134,8 +134,9 @@
      - For more current, use a bigger Schottky or an ideal-diode controller, and 1 oz inner
        copper, in the next revision.
    - TVS D1 (SMBJ26A) clamps at up to 42 V at its full pulse current, above U1's 38 V absolute
-     maximum. The input ceramics absorb the energy of normal spikes, and a lower TVS would
-     conduct on a full 6S pack (25.2 V), so this is the usual trade-off. It is not fixed.
+     maximum. A lower TVS would conduct on a full 6S pack (25.2 V). **Simulated 2026-12-24:** the
+     input ceramics alone do not absorb a plug-in spike, they cause it. Rev 0.5 adds a damper (R16 with
+     C2 and C28) that keeps a 6S plug-in at 35 V or less. See [Simulation](../simulation/README.md).
    - **Rip-up routes:** UART1 and M1–M4 are DRC-clean and fine at their speeds.
      - UART1 runs 58 mm on In2 (the +5V plane), which cuts slots in the bottom layer's
        reference plane.
@@ -149,6 +150,8 @@
 1. Unpowered: no short between VBAT, +5V, +3V3, +3V3_SENS and GND.
 2. 12 V, 100 mA current limit on VBAT: +5V_BUCK about 5.25 V, +5V about 4.9 V (after the SS34),
    +3V3_SENS 3.3 V; note the idle current.
-3. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
+3. Plug-in test: scope VBAT at U1 while plugging in a 3S, then a 6S pack. Expect 35 V or less, and R16 still 0.2 ohm
+   after 20 plug-ins.
+4. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
    write/read; CAN loopback with a second node; UART loopbacks; PWM outputs on a scope;
    calibrate VBAT_SENSE; buzzer and both LEDs.

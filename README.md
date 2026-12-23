@@ -8,13 +8,14 @@ into an ArduPilot-class flight controller**, with Pixhawk-standard ports, microS
   <img src="docs/render_carrier.png" alt="The carrier on its own" width="49%">
 </p>
 
-**Revision R0.4 · fab-ready, not yet built.** DRC clean apart from two
+**Revision R0.5 · fab-ready, not yet built.** DRC clean apart from two
 intended courtyard overlaps and one sliver warning, ERC clean, 0 JLCDFM-style dangers, schematic and PCB
 agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 
 ## Highlights
 
 - **Power:** 3–6S LiPo in, TI LMR33630 buck, 5.25 V at 2 A continuous (1.5 A from 3S), 3 A peaks.
+  A damper on the battery input keeps the plug-in spike of a 6S pack below the buck's limit.
 - **Sensors:** TDK ICM-45686 IMU at the board centre, Bosch BMP581 barometer shielded under the module.
 - **Logging and buses:** 4-bit microSD, DroneCAN (terminated by default), I2C.
 - **Ports:** GPS, TELEM (with flow control), RC, UART, CAN and I2C on JST-GH with Pixhawk DS-009
@@ -33,14 +34,14 @@ agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 | Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack |
 | Input | 3–6S LiPo through solder pads or the ESC harness; SMBJ26A TVS |
 | Outputs | M1–M4 (DShot), S5, S6, WS2812 LED strip, buzzer |
-| Parts | 63 placed parts, 32 BOM lines; about $21 per board in parts at 10 boards (module not included) |
+| Parts | 65 placed parts, 33 BOM lines; about $21 per board in parts at 10 boards (module not included) |
 | Assembly | JLCPCB, both sides; every part in stock there on 2026-12-23 |
 
 ## Architecture
 
 | Block | Parts | H7 signals |
 |---|---|---|
-| Power | 3-6S VBAT -> TVS -> LMR33630 buck 5.25 V (2 A continuous from 4-6S, ~1.5 A from 3S, 3 A peaks) -> SS34 -> +5V -> H7 VIN | J1-21/32/41/48 |
+| Power | 3-6S VBAT -> TVS + plug-in damper (R16, C2, C28) -> LMR33630 buck 5.25 V (2 A continuous from 4-6S, ~1.5 A from 3S, 3 A peaks) -> SS34 -> +5V -> H7 VIN | J1-21/32/41/48 |
 | Sensor rail | TPS7A2033 3.3 V low-noise LDO from +5V | — |
 | IMU | TDK ICM-45686, SPI | SPI1 CK/CIPO/COPI (PI1/PC2/PC3), CS PI0, INT GPIO2 (PD4) |
 | Barometer | Bosch BMP581 (I2C, address 0x46) | I2C0 (PH8/PH7 = I2C3) |
@@ -81,10 +82,12 @@ run from USB on the bench and USB cannot back-feed the buck.
 
 | Topic | What's there |
 |---|---|
+| [Rev 0.5 changes](docs/rev-0.5/README.md) | Battery plug-in damper, found by simulation |
 | [Rev 0.4 changes](docs/rev-0.4/README.md) | BMP581 barometer, TPS7A2033 sensor regulator; IMU options checked |
 | [Rev 0.3 changes](docs/rev-0.3/README.md) | The design review: what was found and fixed, what's left for a later revision |
 | [Rev 0.2 changes](docs/rev-0.2/README.md) | Re-route, buck loop, EMI ring, cost pass, sensor swap |
 | [Verification](docs/verification/README.md) | The "must verify before ordering" checks with results, and the bring-up / production test |
+| [Simulation](docs/simulation/README.md) | 81 power, signal, voltage-drop and heat tests, and what to act on |
 | [Ordering](docs/ordering/README.md) | What to upload to JLCPCB, stackup, stock to re-check (DF40 sockets, IMU) |
 | [BOM and cost](docs/bom-and-cost/README.md) | Cost per board and why each main part was chosen |
 | [Placement check](docs/placement-check/README.md) | JLCPCB footprint corrections and what they caught |
@@ -112,6 +115,8 @@ run from USB on the bench and USB cannot back-feed the buck.
 | `scripts/check_sockets.py` | Compares J1/J2 pad by pad with Arduino's Portenta Breakout and Hirose's land pattern / hatched area (exit 0 = match) |
 | `scripts/erc.py` | ERC for the generated schematic plus schematic-vs-PCB parity, pad by pad (exit 0 = clean) |
 | `scripts/power_copper.py` | Thermal vias in U1's exposed pad and power tracks widened as far as clearance allows |
+| `scripts/r05_damper.py` | The rev 0.5 change as applied to the board (run once; kept as the record) |
+| `scripts/sim/` | The simulation tests: `run_all.py` runs them all |
 | `scripts/render3d/` | Headless 3D renders of the board (STEP export -> blocks, layer textures, Blender) |
 | `scripts/r03_renet.py`, `scripts/r03_rip.py` | The rev 0.3 review changes as applied to the routed board: net swaps, pad re-assignments, new footprints, then removal of the obsolete copper (run once; kept as the record) |
 | `scripts/r04_baro_copper.py` | The rev 0.4 hand-placed copper around the BMP581 (run once; kept as the record) |

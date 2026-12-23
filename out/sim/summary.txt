@@ -1,0 +1,81 @@
+pass hot-plug: 6S pack straight to the pads                                      31.8 V
+pass hot-plug: 6S, worst-case TVS                                                32.0 V
+pass hot-plug: 6S, no capacitance loss with voltage                              30.4 V
+pass hot-plug: 6S, strong capacitance loss                                       32.3 V
+pass hot-plug: 6S on 1 m leads                                                   35.3 V
+pass hot-plug: 6S, R16 20 % low                                                  30.8 V
+pass hot-plug: 6S, R16 20 % high                                                 33.4 V
+pass hot-plug: 6S through ESC with 470 uF                                        24.6 V
+pass hot-plug: 6S through ESC without bulk cap                                   25.3 V
+pass hot-plug: 5S pack straight to the pads                                      26.5 V
+pass hot-plug: 4S pack straight to the pads                                      21.0 V
+pass hot-plug: 3S pack straight to the pads                                      15.5 V
+pass buck: 3S empty 0.5 A, coil peak                                             0.91 A
+pass buck: 3S empty 2.0 A, coil peak                                             2.41 A
+pass buck: 3S empty 3.0 A, coil peak                                             3.42 A
+pass buck: 3S full 0.5 A, coil peak                                              1.08 A
+pass buck: 3S full 2.0 A, coil peak                                              2.59 A
+FAIL buck: 3S full 3.0 A, coil peak                                              3.63 A
+pass buck: 4S full 0.5 A, coil peak                                              1.20 A
+pass buck: 4S full 2.0 A, coil peak                                              2.72 A
+FAIL buck: 4S full 3.0 A, coil peak                                              3.77 A
+pass buck: 6S full 0.5 A, coil peak                                              1.32 A
+pass buck: 6S full 2.0 A, coil peak                                              2.84 A
+FAIL buck: 6S full 3.0 A, coil peak                                              3.93 A
+pass buck: step 0.3->1.3 A at 12.6 V, typ capacitance                            4.77 V
+pass buck: step 0.3->1.3 A at 12.6 V, low capacitance                            4.76 V
+pass buck: step 0.3->1.3 A at 25.2 V, typ capacitance                            4.77 V
+pass buck: step 0.3->1.3 A at 25.2 V, low capacitance                            4.77 V
+pass buck: step 0.5->2.0 A at 25.2 V, typ capacitance                            4.69 V
+pass buck: step 0.5->2.0 A at 25.2 V, low capacitance                            4.68 V
+pass buck: step 0.5->2.0 A at 9.0 V, typ capacitance                             4.68 V
+pass buck: step 0.5->2.0 A at 9.0 V, low capacitance                             4.66 V
+pass buck: step 1.0->3.0 A at 25.2 V, typ capacitance                            4.59 V
+pass buck: step 1.0->3.0 A at 25.2 V, low capacitance                            4.57 V
+pass buck: start-up at 12.6 V                                                    9 mV over
+pass buck: start-up at 25.2 V                                                    15 mV over
+pass signals: Field solver vs Hammerstad formula (Z0)                            75.2 ohm
+FAIL signals: SD clock 50 MHz, HIGH drive speed (25 ohm, 0.8 ns): overshoot      1.31 V
+pass signals: SD clock 50 MHz, HIGH drive speed (25 ohm, 0.8 ns): high/low when sampled 2.83 / 0.47 V
+pass signals: SD clock 50 MHz, default drive (45 ohm, 1.5 ns): overshoot         0.28 V
+pass signals: SD clock 50 MHz, default drive (45 ohm, 1.5 ns): high/low when sampled 3.27 / 0.03 V
+pass signals: SD clock 50 MHz, HIGH drive + 33 ohm series: overshoot             0.0 V
+pass signals: SD clock 50 MHz, HIGH drive + 33 ohm series: high/low when sampled 3.30 / 0.00 V
+pass signals: SD 50 MHz read: card delay + round trip                            15.3 ns
+pass signals: SD 50 MHz write: hold margin at the card                           5.0 ns
+pass signals: SD 50 MHz write: set-up margin at the card                         0.9 ns
+pass signals: IMU SPI clock 16 MHz, default drive (45 ohm, 1.5 ns): overshoot    0.19 V
+pass signals: IMU SPI clock 16 MHz, default drive (45 ohm, 1.5 ns): high/low when sampled 3.30 / 0.00 V
+FAIL signals: IMU SPI clock 16 MHz, HIGH drive speed (25 ohm, 0.8 ns): overshoot 1.19 V
+pass signals: IMU SPI clock 16 MHz, HIGH drive speed (25 ohm, 0.8 ns): high/low when sampled 3.30 / 0.00 V
+pass signals: IMU SPI read at 16 MHz: IMU 18 ns + round trip                     18.8 ns
+pass signals: DShot300/600, 15 cm ESC wire: settled at the ESC after             12.5 ns
+pass signals: I2C rise time, board only (32 pF)                                  59 ns
+pass signals: I2C rise time, GPS on 30 cm cable (92 pF)                          171 ns
+pass signals: I2C rise time, GPS + second I2C device, 80 cm (192 pF)             357 ns
+pass signals: I2C crosstalk SDA->SCL (17 mm side by side, 0.3 pF)                0.03 V
+pass signals: CAN dominant level, both ends terminated                           1.84 V
+pass signals: CAN back to recessive, both ends terminated                        22 ns
+pass signals: CAN dominant level, only this board terminated                     2.04 V
+pass signals: CAN back to recessive, only this board terminated                  30 ns
+pass signals: Battery voltage reading, worst of 20000 boards                     1.98 %
+pass signals: Battery pin voltage at 6S full (25.2 V)                            2.29 V
+pass signals: Current input: pin current if the ESC drives 5 V                   0.14 mA
+pass signals: Battery filter time constant                                       0.91 ms
+pass signals: Buzzer switch-off spike on Q1 (with D4)                            5.8 V
+pass copper: +5V, 2 A shared out over the ports                                  7.4 mV
+pass copper: +5V, 1.5 A at the far port (J5)                                     13.7 mV
+pass copper: Battery feed J10 -> buck, 6S 2 A out (0.45 A)                       66.0 mV
+pass copper: Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)                139.4 mV
+pass copper: Battery feed TP1 pad -> buck, 3S flat 1.5 A out                     19.7 mV
+pass copper: Buck output to D2, 2 A                                              5.5 mV
+pass copper: GND return, 2 A ports -> battery                                    7.6 mV
+pass copper: +3V3 from the module to the SD card, 0.2 A                          2.0 mV
+pass copper: Sensor rail to IMU and barometer, 10 mA                             0.4 mV
+pass heat: 2 A, 24 V, still air, 25 C                                            D2 116 C
+pass heat: 2 A, 24 V, light airflow, 25 C                                        D2 86 C
+pass heat: 2 A, 24 V, light airflow, 45 C                                        D2 106 C
+FAIL heat: 2 A, 24 V, still air, 45 C                                            D2 136 C
+pass heat: 1 A, 24 V, still air, 45 C                                            D2 88 C
+pass heat: 1.5 A, 24 V, still air, 45 C                                          D2 110 C
+FAIL heat: 3 A, 24 V, light airflow, 25 C                                        D2 129 C

@@ -161,7 +161,7 @@ for p in u1.Pads():
     pin.setdefault(p.GetNetname(), []).append((T(p.GetPosition().x), T(p.GetPosition().y)))
 vin = [n for n in pin if n == 'VBAT']
 loop = None
-for cref in ('C1', 'C2', 'C3'):
+for cref in ('C1', 'C3'):
     fp = board.FindFootprintByReference(cref)
     if not fp:
         continue
