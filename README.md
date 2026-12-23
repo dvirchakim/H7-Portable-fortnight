@@ -1,4 +1,4 @@
-# Flight-controller carrier for Arduino® Portenta H7
+# Flight-controller carrier for Arduino® Portenta H7 and X8
 
 **A 68 × 40 mm, 4-layer carrier that snaps onto the Portenta H7's two high-density connectors and turns it
 into an ArduPilot-class flight controller**, with Pixhawk-standard ports, microSD logging and DroneCAN.
@@ -8,7 +8,7 @@ into an ArduPilot-class flight controller**, with Pixhawk-standard ports, microS
   <img src="docs/render_carrier.png" alt="The carrier on its own" width="49%">
 </p>
 
-**Revision R0.5 · fab-ready, not yet built.** DRC clean apart from two
+**Revision R0.6 · fab-ready, not yet built.** DRC clean apart from two
 intended courtyard overlaps and one sliver warning, ERC clean, 0 JLCDFM-style dangers, schematic and PCB
 agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 
@@ -31,10 +31,11 @@ agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 | | |
 |---|---|
 | Board | 68 × 40 mm, 4 layers (GND and 5 V planes), 1.6 mm, black mask / white silk, ENIG |
-| Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack |
+| Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack. [Portenta X8](docs/portenta-x8/README.md) also fits: wiring only, no flight software for it yet |
+| Boot switch | SW1 (bottom), as on Arduino's Max Carrier: both OFF to fly, ON to flash the module |
 | Input | 3–6S LiPo through solder pads or the ESC harness; SMBJ26A TVS |
 | Outputs | M1–M4 (DShot), S5, S6, WS2812 LED strip, buzzer |
-| Parts | 65 placed parts, 33 BOM lines; about $21 per board in parts at 10 boards (module not included) |
+| Parts | 67 placed parts, 34 BOM lines; about $22 per board in parts at 10 boards (module not included) |
 | Assembly | JLCPCB, both sides; every part in stock there on 2026-12-23 |
 
 ## Architecture
@@ -82,6 +83,8 @@ run from USB on the bench and USB cannot back-feed the buck.
 
 | Topic | What's there |
 |---|---|
+| [Portenta X8](docs/portenta-x8/README.md) | Boot switch, what each port becomes, differences from the H7 |
+| [Rev 0.6 changes](docs/rev-0.6/README.md) | Portenta X8 support |
 | [Rev 0.5 changes](docs/rev-0.5/README.md) | Battery plug-in damper, found by simulation |
 | [Rev 0.4 changes](docs/rev-0.4/README.md) | BMP581 barometer, TPS7A2033 sensor regulator; IMU options checked |
 | [Rev 0.3 changes](docs/rev-0.3/README.md) | The design review: what was found and fixed, what's left for a later revision |
@@ -115,6 +118,7 @@ run from USB on the bench and USB cannot back-feed the buck.
 | `scripts/check_sockets.py` | Compares J1/J2 pad by pad with Arduino's Portenta Breakout and Hirose's land pattern / hatched area (exit 0 = match) |
 | `scripts/erc.py` | ERC for the generated schematic plus schematic-vs-PCB parity, pad by pad (exit 0 = clean) |
 | `scripts/power_copper.py` | Thermal vias in U1's exposed pad and power tracks widened as far as clearance allows |
+| `scripts/r06_x8.py` | The rev 0.6 change as applied to the board (run once; kept as the record) |
 | `scripts/r05_damper.py` | The rev 0.5 change as applied to the board (run once; kept as the record) |
 | `scripts/sim/` | The simulation tests: `run_all.py` runs them all |
 | `scripts/render3d/` | Headless 3D renders of the board (STEP export -> blocks, layer textures, Blender) |

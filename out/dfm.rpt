@@ -1,10 +1,10 @@
 check                                             danger  warning   min mm
 F.Cu    trace-trace      DIFFERENT nets                0       38    0.129
-F.Cu    pad/via-trace    DIFFERENT nets                0       18    0.106
+F.Cu    pad/via-trace    DIFFERENT nets                0       19    0.106
 F.Cu    pad/via-pad/via  DIFFERENT nets                0        1    0.130
 F.Cu    pad/via-pad/via  same net                      0        0        -
 B.Cu    trace-trace      DIFFERENT nets                0        3    0.129
-B.Cu    pad/via-trace    DIFFERENT nets                0       15    0.100
+B.Cu    pad/via-trace    DIFFERENT nets                0       16    0.100
 B.Cu    pad/via-pad/via  DIFFERENT nets                0        0        -
 B.Cu    pad/via-pad/via  same net                      0        0        -
 In1.Cu  trace-trace      DIFFERENT nets                0        0        -
@@ -15,7 +15,7 @@ In2.Cu  trace-trace      DIFFERENT nets                0        9    0.129
 In2.Cu  pad/via-trace    DIFFERENT nets                0        0        -
 In2.Cu  pad/via-pad/via  DIFFERENT nets                0        0        -
 In2.Cu  pad/via-pad/via  same net                      0        0        -
-annular ring (vias)                                    0       62    0.125
+annular ring (vias)                                    0       64    0.125
 F silkscreen to pad                                    0        0        -
 F silkscreen to hole                                   0        0        -
 F silkscreen line width                                0        0    0.160
@@ -75,6 +75,7 @@ F.Cu pad/via-trace DIFF gap 0.135: J6-2 UART2_RX (28.62,5.05)  |  track UART2_TX
 F.Cu pad/via-trace DIFF gap 0.137: C11-2 GND (31.08,19.20)  |  track +3V3_SENS (32.32,17.00)-(30.12,19.20)
 F.Cu pad/via-trace DIFF gap 0.138: J1-79  (16.58,12.20)  |  track SWCLK (16.03,12.00)-(16.59,11.44)
 F.Cu pad/via-trace DIFF gap 0.138: J7-1 +5V (41.88,5.05)  |  track UART3_TX (41.98,6.60)-(40.62,5.25)
+F.Cu pad/via-trace DIFF gap 0.139: J1-69  (16.58,14.20)  |  track GND (16.23,14.60)-(15.83,14.20)
 F.Cu pad/via-trace DIFF gap 0.144: J2-65  (62.84,25.00)  |  track M4 (64.55,25.95)-(63.25,24.65)
 F.Cu pad/via-trace DIFF gap 0.145: C15-2 GND (41.20,26.52)  |  track I2C0_SCL (42.62,26.02)-(40.82,26.02)
 F.Cu pad/via-trace DIFF gap 0.145: J2-54  (59.76,22.60)  |  track LED_STATUS (59.21,22.42)-(58.89,22.74)
@@ -91,6 +92,7 @@ B.Cu pad/via-trace DIFF gap 0.129: C8-2 GND (10.35,32.60)  |  track +5V (8.45,32
 B.Cu pad/via-trace DIFF gap 0.129: U1-4  (5.90,13.29)  |  track BUCK_EN (6.88,12.67)-(6.88,14.56)
 B.Cu pad/via-trace DIFF gap 0.129: J11-3 SDC_CMD (64.45,20.91)  |  track +3V3 (65.25,20.75)-(66.86,22.36)
 B.Cu pad/via-trace DIFF gap 0.129: J11-3 SDC_CMD (64.45,20.91)  |  track +3V3 (65.25,19.80)-(65.25,20.75)
+B.Cu pad/via-trace DIFF gap 0.130: SW1-3 BOOT (59.53,12.11)  |  track BOOT_SEL (63.95,12.95)-(58.60,12.95)
 B.Cu pad/via-trace DIFF gap 0.134: J11-10 GND (54.60,25.74)  |  track SDC_D2 (43.01,24.93)-(54.62,24.93)
 B.Cu pad/via-trace DIFF gap 0.134: J11-10 GND (54.60,25.74)  |  track SDC_D2 (54.62,24.93)-(56.36,23.19)
 B.Cu pad/via-trace DIFF gap 0.136: U2-4  (25.64,12.05)  |  track SDC_D0 (53.65,11.54)-(24.83,11.54)

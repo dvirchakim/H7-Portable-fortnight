@@ -5,13 +5,13 @@
 Parts only (fabrication and assembly labour not included), JLCPCB prices of 2026-12-23
 (parts used only in rev 0.1: 2026-11-14), `scripts/bom_cost.py` -> `fab/bom_cost.csv`:
 
-| Boards | Rev 0.1 | Rev 0.5 | Per board (rev 0.5) |
+| Boards | Rev 0.1 | Rev 0.6 | Per board (rev 0.6) |
 |---|---|---|---|
-| 5 | $220.16 | $137.01 | $27.40 |
-| 10 | $385.86 | $213.74 | $21.37 |
-| 30 | $1004.54 | $508.93 | $16.96 |
+| 5 | $220.16 | $142.97 | $28.59 |
+| 10 | $385.86 | $222.66 | $22.27 |
+| 30 | $1004.54 | $529.69 | $17.66 |
 
-Rev 0.5 adds the plug-in damper (R16 and C28: about $0.45 a board at 10 boards, setup fee included). Rev 0.4 swaps the barometer ($4.38 -> $1.94), and the ICM-45686 got cheaper ($10.22 -> $6.87 at 10):
+Rev 0.6 adds the boot switch (about $0.90 a board at 10 boards, setup fee included). Rev 0.5 adds the plug-in damper (R16 and C28: about $0.45 a board at 10 boards, setup fee included). Rev 0.4 swaps the barometer ($4.38 -> $1.94), and the ICM-45686 got cheaper ($10.22 -> $6.87 at 10):
 $27.21 -> $20.92 a board at 10 boards. Rev 0.3 had added the REF3125 ADC reference
 ($0.88 plus one more extended-part setup fee) and four capacitors over rev 0.2's $25.81.
 `scripts/bom_cost.py` reads the current `fab/jlcpcb_bom.csv`.

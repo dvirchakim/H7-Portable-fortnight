@@ -1,6 +1,6 @@
 [← Back to the main README](../../README.md)
 
-# Simulation tests (rev 0.5, 2026-12-24)
+# Simulation tests (rev 0.6, 2026-12-24)
 
 81 tests on the board's real copper and part values, run with `python scripts/sim/run_all.py` (about a
 minute; uses the ngspice engine inside KiCad 7). 74 are within limits and 7 are outside (items 2 to 4 below). All results are in

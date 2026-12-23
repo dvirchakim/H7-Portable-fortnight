@@ -64,7 +64,7 @@ pass signals: Current input: pin current if the ESC drives 5 V                  
 pass signals: Battery filter time constant                                       0.91 ms
 pass signals: Buzzer switch-off spike on Q1 (with D4)                            5.8 V
 pass copper: +5V, 2 A shared out over the ports                                  7.4 mV
-pass copper: +5V, 1.5 A at the far port (J5)                                     13.7 mV
+pass copper: +5V, 1.5 A at the far port (J5)                                     13.9 mV
 pass copper: Battery feed J10 -> buck, 6S 2 A out (0.45 A)                       66.0 mV
 pass copper: Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)                139.4 mV
 pass copper: Battery feed TP1 pad -> buck, 3S flat 1.5 A out                     19.7 mV

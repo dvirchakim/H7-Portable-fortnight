@@ -165,6 +165,12 @@
   "ty": 0,
   "rms": 0.0
  },
+ "C40735": {
+  "deg": 0,
+  "tx": 0,
+  "ty": 0,
+  "note": "NOT compared with JLCPCB's footprint: check SW1 in the placement preview (a 180 degree turn is electrically harmless)"
+ },
  "C723709": {
   "deg": 0,
   "tx": 0,

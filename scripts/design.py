@@ -1,4 +1,4 @@
-"""Single source of truth for the Portenta H7 drone carrier: parts, nets, placement.
+"""Single source of truth for the Portenta H7 / X8 drone carrier: parts, nets, placement.
 
 Everything (schematic, PCB, pin-map doc) is generated from this file by gen.py.
 Board coordinates are mm, origin top-left of the carrier, viewed from the TOP,
@@ -21,7 +21,7 @@ J1_NAMES = {
     33: 'UART1_TX/PA9', 35: 'UART1_RX/PA10', 37: 'UART1_RTS/PI14', 39: 'UART1_CTS/PI15',
     41: 'VIN', 43: 'I2C1_SDA/PB7', 45: 'I2C1_SCL/PB6', 47: 'GND', 49: 'CAN1_TX/PH13',
     51: 'CAN1_RX/PB8', 53: 'VSYS', 55: 'SDC_CLK/PD6', 57: 'SDC_CMD/PD7', 59: 'SDC_D0/PB14',
-    61: 'SDC_D1/PB15', 63: 'SDC_D2/PB3', 65: 'SDC_D3/PB4', 73: 'RESET', 75: 'SWDIO/PA13',
+    61: 'SDC_D1/PB15', 63: 'SDC_D2/PB3', 65: 'SDC_D3/PB4', 67: 'NC (X8: SD_CD)', 73: 'RESET', 75: 'SWDIO/PA13',
     77: 'SWCK/PA14', 79: 'SWO/PB3',
     10: 'DSI_D1_P', 12: 'DSI_D1_N', 14: 'DSI_D0_P', 16: 'DSI_D0_N', 18: 'DSI_CK_P',
     20: 'DSI_CK_N', 22: 'GND', 26: 'USB0_D_P/PA12', 28: 'USB0_D_N/PA11', 32: 'VIN',
@@ -56,8 +56,10 @@ J1_NETS = {
     49: 'CAN1_TX', 51: 'CAN1_RX',
     55: 'SDC_CLK', 57: 'SDC_CMD', 59: 'SDC_D0', 61: 'SDC_D1', 63: 'SDC_D2', 65: 'SDC_D3',
     72: 'V_SDCARD', 73: 'NRST', 75: 'SWDIO', 77: 'SWCLK',
+    67: 'GND',      # X8 only: SD card detect, low = card present (Arduino's Linux overlay ignores the card otherwise)
 }
 J2_NETS = {
+    1: 'BOOT', 3: 'BOOT_SEL',                     # SW1; both have pull-downs on the H7 / X8 (docs/portenta-x8)
     23: '+3V3', 34: '+3V3', 43: '+3V3',          # J2-69 (4th 3V3 pin) left open: no escape room; 3 pins carry 0.9 A
     24: 'GND', 33: 'GND', 44: 'GND', 57: 'GND', 70: 'GND',
     72: 'GND',                                       # ADC VREF- to ground
@@ -270,6 +272,18 @@ two(B, 'C23', 'C', '100n', C0402, '+3V3', 'GND', 'F', 66.9, 21.1, 90)
 two(B, 'R11', 'R', '0R', R0402, 'V_SDCARD', '+3V3', 'B', 49.6, 15.0, 90)   # NEVER FIT: would parallel the H7's VSD output with +3V3 (card runs from +3V3)
 for i, net in enumerate(['SWDIO', 'SWCLK', 'NRST', 'GND', '+3V3']):
     tp(B, 'TP%d' % (9 + i), net, TPD15, net, 'B', 23.6 + 2.5 * i, 32.2)
+
+# ================================================================ boot switch, H7 / X8
+# Same function as SW1 on Arduino's Max Carrier and Breakout: each pole pulls one boot pin to +3V3, both OFF to fly.
+#   BOOT (J2-1)      H7: BOOT0, ON = ROM bootloader (DFU).    X8: ON = i.MX serial downloader (USB flashing).
+#   BOOT_SEL (J2-3)  H7: plain GPIO PI8, not used.            X8: OFF = boot from eMMC, ON = from microSD.
+# R17 (not on Arduino's boards) keeps a pole left ON from shorting +3V3 through a pin that firmware drives low; the
+# pull-downs (H7 100 k, X8 10 k each) still leave at least 2.75 V.
+B = 'Boot switch'
+part(B, 'SW1', 'DIP2', 'BOOT', 'Button_Switch_SMD:SW_DIP_SPSTx02_Slide_KingTek_DSHP02TS_W7.62mm_P1.27mm',
+     [('1', '1A'), ('2', '2A'), ('3', '2B'), ('4', '1B')],
+     {1: 'BOOT_PU', 2: 'BOOT_PU', 3: 'BOOT', 4: 'BOOT_SEL'}, 'B', 58.9, 8.3, 270, 'DSHP02TSGET')
+two(B, 'R17', 'R', '1k', R0402, 'BOOT_PU', '+3V3', 'F', 65.2, 12.6)
 
 # ================================================================ ADC reference
 # The module ties VREF+ (J2-71) to its 3.1 V rail through only ~100 k / 100 nF, and it sags during conversions

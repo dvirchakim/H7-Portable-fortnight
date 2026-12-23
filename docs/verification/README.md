@@ -87,7 +87,7 @@
      that can fire on it are checked directly: pins not connected, dangling labels or flags,
      single-pin nets, duplicate references, and symbols that differ from `fc.kicad_sym`.
    - The script also compares every pad's net, value, footprint and schematic link with the PCB.
-   - **Result: 0 violations** (rev 0.5, re-run 2026-12-24). 82 symbols, 393 pins, 63 nets and 111 no-connect flags, and
+   - **Result: 0 violations** (rev 0.6, re-run 2026-12-24). 84 symbols, 399 pins, 66 nets and 108 no-connect flags, and
      the schematic and PCB agree pad for pad. A planted fault (one missing no-connect flag and
      one renamed label) is caught.
    - The check found that U4 and C14 had lost their schematic link, which is now fixed, and
@@ -152,6 +152,7 @@
    +3V3_SENS 3.3 V; note the idle current.
 3. Plug-in test: scope VBAT at U1 while plugging in a 3S, then a 6S pack. Expect 35 V or less, and R16 still 0.2 ohm
    after 20 plug-ins.
-4. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
+4. SW1: both OFF, J2-1 and J2-3 not at 3.3 V; each pole ON, its pin reads 2.75 V or more with a module fitted.
+5. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
    write/read; CAN loopback with a second node; UART loopbacks; PWM outputs on a scope;
    calibrate VBAT_SENSE; buzzer and both LEDs.

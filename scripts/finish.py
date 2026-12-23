@@ -23,7 +23,7 @@ QR_CAPTION = 'github.com/dvirchakim'
 SIZE = [1.0]                 # text height in use (1.0 mm, 0.8 mm as a last resort)
 # Board name / revision / date, as production boards carry.  No "Arduino" or "Portenta" on the board:
 # Arduino's trademark guide forbids its marks on third-party boards (text may say "for Arduino® Portenta H7").
-BOARD_ID = 'FC CARRIER  R0.5  2026-12'
+BOARD_ID = 'FC CARRIER  R0.6  2026-12'
 
 board = pcbnew.LoadBoard(PCB)
 bb = board.GetBoardEdgesBoundingBox()
@@ -394,7 +394,7 @@ for side, (ax, ay) in FWD_NEAR.items():
     stats['placed'] += 1
     print('forward arrow on %s at (%.2f, %.2f)' % ('top' if side == pcbnew.F_Cu else 'bottom', cx, cy))
 
-PORT_MAP = {'J4': 'GPS', 'J5': 'TELEM1', 'J6': 'RC', 'J7': 'UART3', 'J8': 'CAN', 'J9': 'I2C',
+PORT_MAP = {'J4': 'GPS', 'J5': 'TELEM1', 'J6': 'RC', 'J7': 'UART3/RC X8', 'J8': 'CAN', 'J9': 'I2C',
             'J10': 'ESC 1=VBAT'}
 for ref, name in PORT_MAP.items():
     fp = board.FindFootprintByReference(ref)
@@ -406,6 +406,13 @@ for ref, name in PORT_MAP.items():
     t.SetMirrored(True)
     board.Add(t)
     do(pcbnew.B_Cu, t, rect_of(fp.GetBoundingBox(False, False)), 'port map "%s"' % name, maxgap=4.0)
+
+t = pcbnew.PCB_TEXT(board)                         # boot switch: both poles off in normal use (docs/portenta-x8)
+t.SetText('OFF=FLY')
+t.SetLayer(pcbnew.B_SilkS)
+t.SetMirrored(True)
+board.Add(t)
+do(pcbnew.B_Cu, t, rect_of(board.FindFootprintByReference('SW1').GetBoundingBox(False, False)), 'SW1 "OFF=FLY"', maxgap=4.0)
 
 for d in board.GetDrawings():
     if d.GetClass() == 'PCB_TEXT' and d.GetLayer() == pcbnew.F_SilkS and d.GetText() == 'FWD':
