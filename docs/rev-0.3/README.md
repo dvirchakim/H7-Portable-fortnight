@@ -33,7 +33,7 @@ standards, layout/mechanics) before showing the board to Arduino. Fixed on the b
   bidirectional DShot; J10 matches the Betaflight 8-pin ESC standard; GPS/TELEM/CAN/I2C match Pixhawk
   DS-009.
 
-Deliberately left for rev 0.4 (need board space or a power-stage redesign): fuse + reverse-polarity
+Deliberately left for a later revision (still open in rev 0.4; need board space or a power-stage redesign): fuse + reverse-polarity
 protection and a bulk input capacitor (the SMBJ26A clamp can exceed U1's 38 V); a higher-voltage buck
 (8S); ESD arrays and a current-limited 5 V on the connectors; 10 V video regulator; second IMU / heater;
 Pixhawk debug, POWER and 10-pin GPS ports; IMU caps closer to the supply pins; ideal diode instead of D2;

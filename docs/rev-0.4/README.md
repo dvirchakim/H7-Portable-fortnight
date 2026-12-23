@@ -1,13 +1,14 @@
 [← Back to the main README](../../README.md)
 
-# What changed in rev 0.4 (sensor cost pass, 2026-11-27)
+# What changed in rev 0.4 (sensor cost pass 2026-11-27, stock review 2026-12-23)
 
 | | Rev 0.3 | Rev 0.4 |
 |---|---|---|
-| U3 IMU | TDK ICM-45686 (C22459454) | unchanged ($7.02 at 10 boards) |
-| U4 barometer | TE MS5607-02BA03 (C97627), $3.73 | **Bosch BMP581** (C5362283), $1.87: new 2 x 2 mm LGA-10 footprint, re-routed |
+| U3 IMU | TDK ICM-45686 (C22459454) | unchanged ($6.87 at 10 boards) |
+| U4 barometer | TE MS5607-02BA03 (C97627), $3.73 | **Bosch BMP581** (C5362283), $1.94: new 2 x 2 mm LGA-10 footprint, re-routed |
+| U2 sensor regulator | TI LP5907MFX-3.3 (C80670) | **TI TPS7A2033PDBVR** (C2862740), $0.21: same pads and pinout, no copper change |
 
-Parts per board at 10 boards: **$27.21 -> $21.52**.
+Parts per board at 10 boards: **$27.21 -> $20.92** (prices of 2026-12-23).
 
 **IMU.**
 - Every IMU under $7 at JLCPCB is flagged "processing of this component is difficult" (componentProductType 2,
@@ -26,6 +27,16 @@ Parts per board at 10 boards: **$27.21 -> $21.52**.
 - Layout: Bosch land pattern, no tracks, vias or mask under the body (see
   [verification item 3](../verification/README.md)).
 - The copper is recorded in `scripts/r04_baro_copper.py`.
+
+**Sensor regulator (2026-12-23).**
+- JLCPCB ran out of the LP5907MFX-3.3. The TPS7A2033PDBVR is TI's own low-noise part with the same SOT-23-5
+  pinout: 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT (checked against TI SBVS338H and JLCPCB's footprint).
+- VIN up to 6 V (the +5V rail is at most 5.25 V), 300 mA, 7 µVrms, stable from 0.47 µF effective. TI allows EN
+  tied to IN, as wired here.
+- The board copper, Gerbers and board ID are unchanged; only the BOM, placement file and schematic differ.
+
+**Sockets (2026-12-23).** JLCPCB now stocks the DF40 sockets (1,280), so they no longer need consigning. See
+[Ordering](../ordering/README.md).
 
 **Checks:**
 - DRC: 0 unconnected, same 1 sliver and 2 by-design courtyard overlaps.

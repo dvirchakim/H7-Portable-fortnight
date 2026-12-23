@@ -156,9 +156,11 @@ two(B, 'D5', 'LED', 'WHITE', 'LED_SMD:LED_0603_1608Metric', 'GND', 'PWR_LED_A', 
 
 # ================================================================ Sensor 3V3 rail
 B = 'Sensor rail'
-part(B, 'U2', 'LP5907MFX-3.3', 'LP5907MFX-3.3', 'Package_TO_SOT_SMD:SOT-23-5',
+# TI TPS7A20 (7 uVrms, 300 mA): same SOT-23-5 pinout as the LP5907MFX-3.3 it replaced, which JLCPCB ran out of
+# (2026-12-23).  EN tied to IN as TI's datasheet allows; stable from 0.47 uF effective.
+part(B, 'U2', 'TPS7A2033', 'TPS7A2033', 'Package_TO_SOT_SMD:SOT-23-5',
      [('1', 'IN'), ('2', 'GND'), ('3', 'EN'), ('4', 'NC'), ('5', 'OUT')],
-     {1: '+5V', 2: 'GND', 3: '+5V', 5: '+3V3_SENS'}, 'B', 24.5, 13.0, 0, 'LP5907MFX-3.3/NOPB')
+     {1: '+5V', 2: 'GND', 3: '+5V', 5: '+3V3_SENS'}, 'B', 24.5, 13.0, 0, 'TPS7A2033PDBVR')
 two(B, 'C9', 'C', '1u', C0402, '+5V', 'GND', 'B', 24.5, 10.4)
 two(B, 'C10', 'C', '1u', C0402, '+3V3_SENS', 'GND', 'B', 24.5, 15.6)
 

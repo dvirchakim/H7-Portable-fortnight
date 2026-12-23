@@ -20,4 +20,4 @@ Drivers: ICM-45686 (Invensense v3 family), BMP581
 (`BARO BMP581 I2C:0:0x46`). Recovery: Arduino double-tap DFU over
 USB-C, or the SWD pads.
 
-A first ArduPilot board definition (`PortentaH7-FCCarrier`, compile-only) exists on a local ArduPilot branch, `portenta-h7-fc-carrier`; it is not in this repository yet.
+A first ArduPilot board definition (`PortentaH7-FCCarrier`; boots to board init on a bare H7, not yet run on the carrier) exists on a local ArduPilot branch, `portenta-h7-fc-carrier`; it is not in this repository yet.

@@ -20,7 +20,7 @@ MPN_BY_FP = {                            # parts whose MPN is implied by the foo
     'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal': 'SM08B-SRSS-TB',
 }
 
-LCSC = {                                 # BOM comment -> LCSC part (price / stock checked 2026-11-14)
+LCSC = {                                 # BOM comment -> LCSC part (all prices / stock re-checked 2026-12-23)
     # basic parts (no setup fee)
     '100n': 'C1525', '1u': 'C52923', '2.2u': 'C12530', '10u': 'C15850', '22u 25V': 'C45783',   # Samsung CL21A226MAQNNNE, 25 V X5R
     '100n 50V': 'C14663', '10u 50V': 'C13585',
@@ -31,7 +31,8 @@ LCSC = {                                 # BOM comment -> LCSC part (price / sto
     # preferred extended (no setup fee)
     'SN65HVD230DR': 'C12084',
     # extended (setup fee per unique part)
-    'SMBJ26A': 'C123820', 'LMR33630ADDAR': 'C841384', 'LP5907MFX-3.3/NOPB': 'C80670',
+    'SMBJ26A': 'C123820', 'LMR33630ADDAR': 'C841384', 'TPS7A2033PDBVR': 'C2862740',   # TI LDO, 48.9k in stock 2026-12-23
+                                             # (replaced the pin-identical LP5907MFX-3.3 C80670: 0 in stock)
     'ICM-45686': 'C22459454',                # TDK IMU, not flagged by JLCPCB. Every cheaper IMU there is flagged
                                              # 'processing difficult' (checked 2026-11-27: ICM-42670-P C3288646 $1.84
                                              #  fits the same pads; BMI270, ICM-42607, MPU-6500, IIM-42652 ...);
@@ -44,7 +45,7 @@ LCSC = {                                 # BOM comment -> LCSC part (price / sto
                                              #  also 'processing difficult' (componentProductType 2), the MS5607 not
     'MDA5030-6R8M': 'C2847478',              # KOHER 6.8 uH (MPS MPL-AL5050-6R8 C3224327 also fits: $1.78, 19 in stock)
     '104031-0811': 'C585350', 'SM04B-GHS-TB': 'C189895', 'SM06B-GHS-TB': 'C133065', 'SM08B-SRSS-TB': 'C160407',
-    'DF40HC(3.5)-80DS-0.4V(51)': 'C3641790', # NO STOCK at JLCPCB: pre-order or consign
+    'DF40HC(3.5)-80DS-0.4V(51)': 'C3641790', # 1280 in stock 2026-12-23 (was 0 in November): re-check, else consign
 }
 
 parts = list(csv.DictReader(open(os.path.join(ROOT, 'bom_placement.csv'), encoding='utf8')))

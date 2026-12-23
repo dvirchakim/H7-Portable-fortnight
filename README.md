@@ -8,7 +8,8 @@ into an ArduPilot-class flight controller**, with Pixhawk-standard ports, microS
   <img src="docs/render_carrier.png" alt="The carrier on its own" width="49%">
 </p>
 
-**Revision R0.4 · fab-ready, not yet built.** DRC and ERC clean, 0 JLCDFM-style dangers, schematic and PCB
+**Revision R0.4 · fab-ready, not yet built.** DRC clean apart from two
+intended courtyard overlaps and one sliver warning, ERC clean, 0 JLCDFM-style dangers, schematic and PCB
 agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 
 ## Highlights
@@ -32,15 +33,15 @@ agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 | Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack |
 | Input | 3–6S LiPo through solder pads or the ESC harness; SMBJ26A TVS |
 | Outputs | M1–M4 (DShot), S5, S6, WS2812 LED strip, buzzer |
-| Parts | 63 placed parts, 32 BOM lines; about $22 per board in parts at 10 boards (module not included) |
-| Assembly | JLCPCB, both sides; the DF40 sockets are consigned |
+| Parts | 63 placed parts, 32 BOM lines; about $21 per board in parts at 10 boards (module not included) |
+| Assembly | JLCPCB, both sides; every part in stock there on 2026-12-23 |
 
 ## Architecture
 
 | Block | Parts | H7 signals |
 |---|---|---|
 | Power | 3-6S VBAT -> TVS -> LMR33630 buck 5.25 V (2 A continuous from 4-6S, ~1.5 A from 3S, 3 A peaks) -> SS34 -> +5V -> H7 VIN | J1-21/32/41/48 |
-| Sensor rail | LP5907 3.3 V low-noise LDO from +5V | — |
+| Sensor rail | TPS7A2033 3.3 V low-noise LDO from +5V | — |
 | IMU | TDK ICM-45686, SPI | SPI1 CK/CIPO/COPI (PI1/PC2/PC3), CS PI0, INT GPIO2 (PD4) |
 | Barometer | Bosch BMP581 (I2C, address 0x46) | I2C0 (PH8/PH7 = I2C3) |
 | Magnetometer | LIS3MDL footprint, not fitted — use the GPS module's compass | I2C0 |
@@ -80,11 +81,11 @@ run from USB on the bench and USB cannot back-feed the buck.
 
 | Topic | What's there |
 |---|---|
-| [Rev 0.4 changes](docs/rev-0.4/README.md) | Sensor cost pass: BMP581 barometer; IMU options checked |
-| [Rev 0.3 changes](docs/rev-0.3/README.md) | The design review: what was found and fixed, what's left for rev 0.4 |
+| [Rev 0.4 changes](docs/rev-0.4/README.md) | BMP581 barometer, TPS7A2033 sensor regulator; IMU options checked |
+| [Rev 0.3 changes](docs/rev-0.3/README.md) | The design review: what was found and fixed, what's left for a later revision |
 | [Rev 0.2 changes](docs/rev-0.2/README.md) | Re-route, buck loop, EMI ring, cost pass, sensor swap |
 | [Verification](docs/verification/README.md) | The "must verify before ordering" checks with results, and the bring-up / production test |
-| [Ordering](docs/ordering/README.md) | What to upload to JLCPCB, stackup, consigning the DF40 sockets |
+| [Ordering](docs/ordering/README.md) | What to upload to JLCPCB, stackup, stock to re-check (DF40 sockets, IMU) |
 | [BOM and cost](docs/bom-and-cost/README.md) | Cost per board and why each main part was chosen |
 | [Placement check](docs/placement-check/README.md) | JLCPCB footprint corrections and what they caught |
 | [DFM](docs/dfm/README.md) | JLCDFM-style manufacturability results |
@@ -101,7 +102,7 @@ run from USB on the bench and USB cannot back-feed the buck.
 | `portenta_drone_fc.kicad_pro` | Open this in KiCad 7 |
 | `portenta_drone_fc.kicad_sch` | Schematic (net-label style, one sheet) |
 | `portenta_drone_fc.kicad_pcb` | Routed 4-layer board |
-| `fc.pretty/`, `fc.kicad_sym` | Project footprint (DF40 socket) and symbols |
+| `fc.pretty/`, `fc.kicad_sym` | Project footprints (DF40 socket, BMP581) and symbols |
 | `bom_placement.csv` | Parts, MPNs, side and XY (from `design.py`) |
 | `fab/` | Gerber zip, JLCPCB BOM and CPL, `bom_cost.csv`, `placement_check.csv` |
 | `out/` | Renders, `drc.rpt`, `dfm.rpt`, `emi.rpt` |
@@ -113,6 +114,7 @@ run from USB on the bench and USB cannot back-feed the buck.
 | `scripts/power_copper.py` | Thermal vias in U1's exposed pad and power tracks widened as far as clearance allows |
 | `scripts/render3d/` | Headless 3D renders of the board (STEP export -> blocks, layer textures, Blender) |
 | `scripts/r03_renet.py`, `scripts/r03_rip.py` | The rev 0.3 review changes as applied to the routed board: net swaps, pad re-assignments, new footprints, then removal of the obsolete copper (run once; kept as the record) |
+| `scripts/r04_baro_copper.py` | The rev 0.4 hand-placed copper around the BMP581 (run once; kept as the record) |
 | `scripts/altium_pads.py` | Reads pads/nets from an Altium `.PcbDoc` with plain Python (made the reference JSON) |
 
 `scripts/gen.py --force` would regenerate the board and discard the routing — do not use it now.

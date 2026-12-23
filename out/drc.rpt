@@ -1,5 +1,5 @@
-** Drc report for C:\Users\dvirc\CascadeProjects\justnew\portenta_drone_fc\portenta_drone_fc.kicad_pcb **
-** Created on 2026-11-27 00:52:10 **
+** Drc report for portenta_drone_fc.kicad_pcb **
+** Created on 2026-12-24 00:00:33 **
 
 ** Found 97 DRC violations **
 [courtyards_overlap]: Courtyards overlap
@@ -258,13 +258,13 @@
     @(8.6000 mm, 15.2000 mm): Footprint U1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(11.2000 mm, 26.6000 mm): Footprint C7
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(11.2000 mm, 26.6000 mm): Footprint C7
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(11.2000 mm, 26.6000 mm): Footprint C7
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(49.6000 mm, 18.0000 mm): Footprint C21

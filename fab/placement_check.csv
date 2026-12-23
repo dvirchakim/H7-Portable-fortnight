@@ -57,7 +57,7 @@ R7,C25079,B,0,0,0.000,180,0.0000,
 R8,C25741,B,0,0,0.000,180,0.0000,
 R9,C25744,B,0,0,0.000,180,0.0000,
 U1,C841384,B,0,0,0.000,180,0.0000,
-U2,C80670,B,0,180,0.033,0,0.0000,SOT-23-5 drawn rotated 180
+U2,C2862740,B,0,180,0.000,0,0.0000,"SOT-23-5 drawn rotated 180; JLC rows at 1.1 mm vs our 1.1375, both symmetric about the origin, so no offset"
 U3,C22459454,F,0,0,0.000,0,0.0000,
 U4,C5362283,F,0,0,0.000,0,0.0000,"our fc footprint was drawn in JLC/EasyEDA orientation (pin 1 left, upper); JLC rows at 0.78 mm vs Bosch 0.7625 mm"
 U6,C12084,B,0,270,0.000,90,0.0000,SOIC-8 drawn rotated 270

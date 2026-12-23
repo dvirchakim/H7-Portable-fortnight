@@ -8,7 +8,7 @@
    J2, seen from the top), with the same 0.2 x 0.7 mm pads and 43.18 mm spacing. All 57 H7 pins
    this board uses carry the same signal on Arduino's board: +5V on J1-21/32/41/48, +3V3 on
    J2-23/34/43, the GND pins, the UARTs, I2C0, CAN1, the SD card, SWD/reset, SPI1, PWM0-9 and
-   A0/A1. Re-check after any footprint change: `scripts/check_sockets.py`.
+   A6/A7. Re-check after any footprint change: `scripts/check_sockets.py`.
 2. ~~Socket keep-out.~~ **Checked 2026-11-15** against Hirose drawing EDC-337747-51-01 (from hirose.com, not in the repo):
    - Pads match the recommended pattern: 0.2 x 0.7 mm at 0.4 mm pitch, 15.6 mm end to end,
      outer ends 3.78 mm apart and inner ends 2.38 mm apart.
@@ -23,6 +23,7 @@
      it fail.
 3. **Sensor pinouts (rev 0.4).**
    - **ICM-45686** unchanged (checked against TDK's datasheet in rev 0.2).
+   - **U2, TPS7A2033PDBVR** (regulator, replaced the LP5907): pinout checked 2026-12-23 against TI SBVS338H.
    - **BMP581**, checked 2026-11-27 against Bosch BST-BMP581-DS004 rev 1.13 (pin table 28, land pattern
      fig. 32): 1 VDDIO, 2 SCK, 3 VSS, 4 SDI, 5 SDO, 6 CSB, 7 INT, 8/9 VSS, 10 VDD. CSB is tied high for I2C
      and SDO low, which gives address 0x46 ("SDO must not be floating"). INT goes to GND, which Bosch
@@ -86,12 +87,12 @@
      that can fire on it are checked directly: pins not connected, dangling labels or flags,
      single-pin nets, duplicate references, and symbols that differ from `fc.kicad_sym`.
    - The script also compares every pad's net, value, footprint and schematic link with the PCB.
-   - **Result: 0 violations.** 75 symbols, 376 pins, 60 nets and 115 no-connect flags, and
+   - **Result: 0 violations** (rev 0.4, re-run 2026-12-23). 80 symbols, 389 pins, 62 nets and 111 no-connect flags, and
      the schematic and PCB agree pad for pad. A planted fault (one missing no-connect flag and
      one renamed label) is caught.
    - The check found that U4 and C14 had lost their schematic link, which is now fixed, and
      `swap_fp.py` now keeps the link.
-   - IC pins left open, reviewed by hand: U1 PG, U2 NC, U3 RESV and INT2, U4 SDO (I2C mode),
+   - IC pins left open, reviewed by hand: U1 PG, U2 NC, U3 RESV and INT2,
      U5 INT and DRDY (U5 not fitted), and U6 VREF. All are allowed open by their datasheets.
 8. **Bottom-side rotations: confirm in JLCPCB's preview.** The CPL uses
    rotation = 180 − KiCad rotation + JLC footprint offset, viewed from the bottom.

@@ -1,7 +1,8 @@
 """Three global fiducials per side (1 mm copper dot, 2 mm mask opening), as assembly houses ask for on
 boards with 0.4-0.5 mm pitch parts.  Spots are chosen automatically: at least FREE mm from every pad,
 track, via and hole on that side, 2.5 mm inside the edge, spread as far apart as possible (largest
-triangle).  Safe to re-run: existing FID* footprints are removed first.
+triangle).  Safe to re-run: a side whose three fiducials are still clear keeps them where they are;
+otherwise that side's FID* footprints are removed and placed again.
 
   "C:\\Program Files\\KiCad\\7.0\\bin\\python.exe" scripts/fiducials.py      (run before finish.py)
 """
@@ -26,6 +27,7 @@ old = [fp for fp in board.GetFootprints() if fp.GetReference().startswith('FID')
 bb = board.GetBoardEdgesBoundingBox()
 BX0, BY0, BX1, BY1 = T(bb.GetLeft()), T(bb.GetTop()), T(bb.GetRight()), T(bb.GetBottom())
 items, holes, _ = dfm.load(board)
+items = [[it for it in li if not it.name.startswith('FID')] for li in items]   # the old fiducials are no obstacle
 bodies = {0: [], 3: []}
 for fp in board.GetFootprints():
     if fp.GetReference().startswith('FID'):
@@ -43,8 +45,6 @@ def free(li, x, y):
         return False
     probe = dfm.Item('v', '', li, 'fid', c=(x, y), r=0.5)
     for it in items[li]:
-        if it.fp_old if hasattr(it, 'fp_old') else False:
-            continue
         if it.box[0] - FREE > x or x > it.box[2] + FREE or it.box[1] - FREE > y or y > it.box[3] + FREE:
             continue
         if dfm.gap(probe, it) < FREE - 0.5:
@@ -60,6 +60,11 @@ def free(li, x, y):
 
 new = []
 for li, side in ((0, pcbnew.F_Cu), (3, pcbnew.B_Cu)):
+    now = sorted((fp.GetReference(), T(fp.GetPosition().x), T(fp.GetPosition().y)) for fp in old if fp.GetLayer() == side)
+    if len(now) == 3 and all(free(li, x, y) for _, x, y in now):
+        print('%s fiducials kept: %s' % ('top' if li == 0 else 'bottom', ', '.join('%s (%.2f, %.2f)' % f for f in now)))
+        new += [(side, (x, y)) for _, x, y in now]
+        continue
     cands = []
     y = BY0 + 2.5
     while y <= BY1 - 2.5:
