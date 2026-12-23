@@ -394,7 +394,7 @@ for side, (ax, ay) in FWD_NEAR.items():
     stats['placed'] += 1
     print('forward arrow on %s at (%.2f, %.2f)' % ('top' if side == pcbnew.F_Cu else 'bottom', cx, cy))
 
-PORT_MAP = {'J4': 'GPS', 'J5': 'TELEM1', 'J6': 'RC', 'J7': 'UART3/RC X8', 'J8': 'CAN', 'J9': 'I2C',
+PORT_MAP = {'J4': 'GPS', 'J5': 'TELEM1', 'J6': 'CONSOLE', 'J7': 'RC', 'J8': 'CAN', 'J9': 'I2C',
             'J10': 'ESC 1=VBAT'}
 for ref, name in PORT_MAP.items():
     fp = board.FindFootprintByReference(ref)

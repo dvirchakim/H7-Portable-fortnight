@@ -229,9 +229,11 @@ conn(B, 'J4', 'GPS+COMPASS', GH6, ['5V', 'TX', 'RX', 'SCL', 'SDA', 'GND'],
      ['+5V', 'UART0_TX', 'UART0_RX', 'I2C0_SCL', 'I2C0_SDA', 'GND'], 'F', 7.5, 3.2, 180)
 conn(B, 'J5', 'TELEM1', GH6, ['5V', 'TX', 'RX', 'CTS', 'RTS', 'GND'],
      ['+5V', 'UART1_TX', 'UART1_RX', 'UART1_CTS', 'UART1_RTS', 'GND'], 'F', 60.3, 3.2, 180)
-conn(B, 'J6', 'RC (CRSF/SBUS)', GH4, ['5V', 'RX', 'TX', 'GND'],
+# J6 / J7 have the same job on every module: J7 is the RC receiver, J6 the console.  J6 is the X8's Linux boot console,
+# where bytes from a receiver would stop it from starting; the ArduPilot port for the H7 uses it as its console too.
+conn(B, 'J6', 'CONSOLE', GH4, ['5V', 'RX', 'TX', 'GND'],
      ['+5V', 'UART2_RX', 'UART2_TX', 'GND'], 'F', 28.0, 3.2, 180)
-conn(B, 'J7', 'UART3', GH4, ['5V', 'TX', 'RX', 'GND'],
+conn(B, 'J7', 'RC (CRSF/SBUS)', GH4, ['5V', 'TX', 'RX', 'GND'],
      ['+5V', 'UART3_TX', 'UART3_RX', 'GND'], 'F', 40.0, 3.2, 180)
 conn(B, 'J9', 'I2C', GH4, ['5V', 'SCL', 'SDA', 'GND'],
      ['+5V', 'I2C0_SCL', 'I2C0_SDA', 'GND'], 'F', 40.6, 36.8, 0)

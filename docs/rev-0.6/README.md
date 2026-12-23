@@ -2,14 +2,15 @@
 
 # What changed in rev 0.6 (Portenta X8 support, 2026-12-24)
 
-The carrier now takes a Portenta H7 or X8. How to use it: [Portenta X8](../portenta-x8/README.md).
+One board now takes a Portenta H7 or X8, with the same port layout for both. Details: [H7 and X8](../portenta-x8/README.md).
 
 | Item | Change |
 |---|---|
 | SW1 (new, bottom) | 2-pole DIP switch, DSHP02TSGET (C40735): 1 = BOOT SEL (J2-3), 2 = BOOT (J2-1) |
 | R17 (new, top) | 1 k between +3V3 and SW1 |
 | J1-67 | tied to GND: microSD card detect on the X8, not connected on the H7 |
-| Silkscreen | "OFF=FLY" beside SW1; J7 marked "UART3/RC X8" on the bottom |
+| J6, J7 | roles swapped, copper unchanged: **J7 is RC, J6 is the console** on both modules. J7's pins are 5V TX RX GND, where J6's are 5V RX TX GND: wire the receiver cable for J7 |
+| Silkscreen | new J6 and J7 names on both sides; "OFF=FLY" beside SW1 |
 
 No existing part or track moved. The copper is recorded in `scripts/r06_x8.py`.
 

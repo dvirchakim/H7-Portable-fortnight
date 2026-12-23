@@ -1,6 +1,6 @@
 # Flight-controller carrier for Arduino® Portenta H7 and X8
 
-**A 68 × 40 mm, 4-layer carrier that snaps onto the Portenta H7's two high-density connectors and turns it
+**A 68 × 40 mm, 4-layer carrier that snaps onto a Portenta's two high-density connectors and turns it
 into an ArduPilot-class flight controller**, with Pixhawk-standard ports, microSD logging and DroneCAN.
 
 <p align="center">
@@ -31,7 +31,7 @@ agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 | | |
 |---|---|
 | Board | 68 × 40 mm, 4 layers (GND and 5 V planes), 1.6 mm, black mask / white silk, ENIG |
-| Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack. [Portenta X8](docs/portenta-x8/README.md) also fits: wiring only, no flight software for it yet |
+| Module | Portenta H7 / H7 Lite (STM32H747, M7 480 MHz + M4) on two Hirose DF40HC(3.5), 3.5 mm stack. Or a Portenta X8: same board, same ports ([details](docs/portenta-x8/README.md)); no flight software for it yet |
 | Boot switch | SW1 (bottom), as on Arduino's Max Carrier: both OFF to fly, ON to flash the module |
 | Input | 3–6S LiPo through solder pads or the ESC harness; SMBJ26A TVS |
 | Outputs | M1–M4 (DShot), S5, S6, WS2812 LED strip, buzzer |
@@ -54,8 +54,8 @@ agree pad for pad, sockets match Arduino's own Portenta Breakout to 0.000 mm.
 | Battery sense | VBAT 11:1 divider -> A6; ESC current (10k + 100 nF) -> A7; ADC VREF+ = 2.5 V from a TI REF3125 (U7) | A6 PA4 J2-78, A7 PA6 J2-80, VREF+ J2-71 (VREF- J2-72 to GND) |
 | GPS + compass | JST-GH 6 (5V TX RX SCL SDA GND) | UART0 + I2C0 |
 | Telemetry | JST-GH 6 with RTS/CTS | UART1 (USART1) |
-| RC receiver | JST-GH 4 | UART2 (USART6) |
-| Spare UART | JST-GH 4 | UART3 (UART8) |
+| RC receiver | J7, JST-GH 4 (5V TX RX GND) | UART3 (UART8) |
+| Console | J6, JST-GH 4 (5V RX TX GND) | UART2 (USART6) |
 | ESC telemetry | J10 pin 4 | PA8 = UART7_RX (J2-59), its own UART (the module's Bluetooth UART: keep Bluetooth off) |
 | CAN | SN65HVD230 + JST-GH 4; 120 ohm terminator ON by default (bridged JP1: cut to remove) | CAN1 TX/RX (PH13/PB8) = FDCAN1 |
 | I2C expansion | JST-GH 4 | I2C0 |
@@ -83,7 +83,7 @@ run from USB on the bench and USB cannot back-feed the buck.
 
 | Topic | What's there |
 |---|---|
-| [Portenta X8](docs/portenta-x8/README.md) | Boot switch, what each port becomes, differences from the H7 |
+| [H7 and X8](docs/portenta-x8/README.md) | Boot switch, what each port connects to on each module, differences |
 | [Rev 0.6 changes](docs/rev-0.6/README.md) | Portenta X8 support |
 | [Rev 0.5 changes](docs/rev-0.5/README.md) | Battery plug-in damper, found by simulation |
 | [Rev 0.4 changes](docs/rev-0.4/README.md) | BMP581 barometer, TPS7A2033 sensor regulator; IMU options checked |
