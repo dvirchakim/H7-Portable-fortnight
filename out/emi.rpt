@@ -3,7 +3,7 @@ fast-signal length over plane voids            21.5 mm worst net    REVIEW
 signal track length on In1 (GND plane)         0 mm                 OK
 fast-signal vias > 5 mm from a bypass cap      22 of 35             REVIEW
 fast signals within 1 mm of the edge           0 nets               OK
-largest gap between edge GND vias              6.1 mm               OK
+largest gap between edge GND vias              6.8 mm               OK
 buck input loop (cap to U1, VIN + GND path)    4.0 mm               REVIEW
 buck switch-node copper area                   19.0 mm2             OK
 
@@ -57,7 +57,7 @@ buck switch-node copper area                   19.0 mm2             OK
 3. FAST SIGNALS CLOSER THAN 1.0 mm TO THE BOARD EDGE
 
 4. GND VIA STITCHING ALONG THE BOARD EDGE (vias within 2.5 mm of the edge)
-   80 edge GND vias, largest gap 6.1 mm (lambda/20 at 1 GHz = 15 mm, at 3 GHz = 5 mm)
+   81 edge GND vias, largest gap 6.8 mm (lambda/20 at 1 GHz = 15 mm, at 3 GHz = 5 mm)
 
 5. BUCK CONVERTER (U1 LMR33630)
    input cap C1: VIN pad 7.8 mm from U1 VIN, GND pad 4.7 mm from U1 GND

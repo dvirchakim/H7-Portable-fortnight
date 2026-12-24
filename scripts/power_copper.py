@@ -28,7 +28,7 @@ PLUS5_ONLY_NEAR = (9.4, 29.6, 6.0)      # +5V tracks are signal-width elsewhere 
 VBAT_BOX = (0.0, 0.0, 8.5, 18.0)        # VBAT: only the battery pads -> C1/C2 -> C3 -> U1 path carries current;
                                         # the EN pull-up and battery-sense branches stay at 0.5 mm
 INNER_MAX = 0.8                         # wider In2 tracks leave +5V-plane slivers between them (DRC copper_sliver)
-VIA_D, VIA_DRILL = 0.45, 0.2
+VIA_D, VIA_DRILL = 0.45, 0.3
 DRY = '--dry' in sys.argv
 
 board = pcbnew.LoadBoard(PCB)

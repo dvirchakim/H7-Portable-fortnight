@@ -12,14 +12,14 @@ plt.rcParams.update({'font.family': 'Segoe UI', 'font.size': 10, 'text.color': '
                      'axes.labelcolor': '#666666', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#e7e7e7', 'grid.linewidth': .7, 'axes.axisbelow': True})
 fig, (a, b) = plt.subplots(1, 2, figsize=(11, 3.9), constrained_layout=True)
 h = np.load(os.path.join(S, 'hotplug.npz'))
-for k, c, nm in (('bare', '#257de0', 'Rev 0.4, no damper'), ('damped', '#f47230', 'Rev 0.5, with damper')):
+for k, c, nm in (('bare', '#257de0', 'Rev 0.4, unprotected'), ('now', '#f47230', 'Rev 0.7'), ('rev', '#00b894', 'Rev 0.7, pack reversed')):
     t, v = h[k]
     a.plot(t * 1e6 - 1, v, color=c, lw=2, label=nm)
 a.axhline(38, color='#191919', lw=1, ls=(0, (4, 3)))
 a.text(24.8, 38.7, 'Regulator limit 38 V', ha='right', fontsize=9)
-a.set(xlim=(-1, 25), ylim=(0, 56), xlabel='Time after contact (µs)', ylabel='Voltage at U1 (V)')
+a.set(xlim=(-1, 25), ylim=(-4, 56), xlabel='Time after contact (µs)', ylabel='Voltage at U1 (V)')
 a.set_title('Plugging a 6S pack straight into the pads', loc='left', fontsize=11, fontweight='semibold')
-a.legend(frameon=False, loc='lower right')
+a.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, .1))
 T, VB, VO, IL = np.load(os.path.join(S, 'buck.npz'))['step']
 m = (T > .3e-3) & (T < .7e-3)
 b.plot(T[m] * 1e6 - 400, VO[m], color='#257de0', lw=1.4)

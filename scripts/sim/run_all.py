@@ -11,7 +11,10 @@ if bad:
 sp.run([sys.executable, os.path.join(H, 'figures.py')], check=True)
 R = lambda n: json.load(open(os.path.join(OUT, n + '.json')))
 c, s, b = R('copper'), R('signals'), R('buck')
-T = [('hot-plug: ' + r['case'], r['ok'], '%.1f V' % r['peak']) for r in R('hotplug')['cases']]
+h = R('hotplug')
+T = [('hot-plug: ' + r['case'], r['ok'], '%.1f V, %.0f A per transistor' % (r['peak'], r['per_fet_A'])) for r in h['cases']]
+T += [('reversed: ' + r['case'], r['ok'], '%.2f V at U1' % (r['low'] + 0.0)) for r in h['reversed']]
+T += [('reversed: 6S ' + r['case'], r['ok'], '%.2f V at U1' % r['low']) for r in h['swap']]
 T += [('buck: %s %.1f A, coil peak' % (r['pack'], r['iout']), r['il_peak'] < 3.5, '%.2f A' % r['il_peak']) for r in b['steady']]
 T += [('buck: step %s at %.1f V, %s capacitance' % (r['step'], r['vin'], r['cout']), r['v5_min'] > 4.1, '%.2f V' % r['v5_min']) for r in b['step']]
 T += [('buck: start-up at %.1f V' % r['vin'], r['overshoot_mV'] < 150, '%d mV over' % r['overshoot_mV']) for r in b['start']]

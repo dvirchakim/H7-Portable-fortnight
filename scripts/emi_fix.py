@@ -23,7 +23,7 @@ import dfm
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCB = os.path.join(ROOT, 'portenta_drone_fc.kicad_pcb')
 T, MM = pcbnew.ToMM, pcbnew.FromMM
-VIA_D, VIA_DRILL = 0.5, 0.2
+VIA_D, VIA_DRILL = 0.5, 0.3
 CLR, SAME = 0.18, 0.2
 EDGE_PITCH, RET_R = 5.0, 1.0
 FAST = ['SDC_CLK', 'SPI1_SCK', 'SDC_CMD', 'SDC_D0', 'SDC_D1', 'SDC_D2', 'SDC_D3', 'SPI1_COPI', 'SPI1_CIPO',
@@ -70,7 +70,7 @@ def free(c):
                     return False                          # no via in or right beside a GND pad
                 if it.kind == 'v' and g < 0.2:
                     return False
-            elif g < CLR + (0.05 if it.net in ('VBAT', '+5V_BUCK', 'BUCK_SW') else 0):
+            elif g < CLR + (0.05 if it.net in ('VBAT_IN', 'VBAT_FUSED', 'VBAT', '+5V_BUCK', 'BUCK_SW') else 0):
                 return False
     return True
 
@@ -106,7 +106,7 @@ for zname, zlayer in (('GND_RING_F', pcbnew.F_Cu), ('GND_RING_B', pcbnew.B_Cu)):
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     ol = z.Outline()
     ol.NewOutline()
-    for x, y in [(BX0 + 0.3, BY0 + 0.3), (BX1 - 0.3, BY0 + 0.3), (BX1 - 0.3, BY1 - 0.3), (BX0 + 0.3, BY1 - 0.3)]:
+    for x, y in [(BX0 + .55, BY0 + .55), (BX1 - .55, BY0 + .55), (BX1 - .55, BY1 - .55), (BX0 + .55, BY1 - .55)]:   # 0.5 mm: see r07_edge.py
         ol.Append(MM(x), MM(y))
     ol.NewHole()
     for x, y in [(BX0 + RING, BY0 + RING), (BX0 + RING, BY1 - RING), (BX1 - RING, BY1 - RING), (BX1 - RING, BY0 + RING)]:

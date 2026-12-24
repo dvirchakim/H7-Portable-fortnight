@@ -119,6 +119,18 @@ def report(title, net, src, sinks, limit_mv, d=0.1):
     return dict(test=title, worst=w, drop_mV=round(r[w] * 1e3, 1), limit_mV=limit_mv, loss_mW=round(P * 1e3), peak_A_mm2=round(jm), all={k: round(v * 1e3, 1) for k, v in r.items()}, ok=bool(ok))
 
 
+def battery(title, start, amps, rds, limit_mv):
+    """battery input -> F1 (15 mohm) -> Q2 || Q3 (rds ohm each) -> buck: three nets in series"""
+    both = [(q, n) for q in ('Q2', 'Q3') for n in '123']
+    a = max(drop('VBAT_IN', [(start, '1')], [('F1', '1', amps)])[0].values())
+    b = max(drop('VBAT_FUSED', [('F1', '2')], [('Q2', '5', amps / 2), ('Q3', '5', amps / 2)])[0].values())
+    c = max(drop('VBAT', both, [('U1', '2', amps)])[0].values())
+    parts = dict(copper=(a + b + c) * 1e3, fuse=15 * amps, transistors=rds / 2 * amps * 1e3)
+    mv = sum(parts.values())
+    print('%-50s %6.1f mV (limit %d): copper %.0f, fuse %.0f, transistors %.0f  %s' % ((title, mv, limit_mv) + tuple(parts.values()) + ('pass' if mv < limit_mv else 'FAIL',)))
+    return dict(test=title, worst='U1-2', drop_mV=round(mv, 1), limit_mV=limit_mv, loss_mW=round(mv * amps), all={k: round(v, 1) for k, v in parts.items()}, ok=bool(mv < limit_mv))
+
+
 _lu = {}
 
 
@@ -185,10 +197,11 @@ if __name__ == '__main__':
     ld = [('J1', n, .25) for n in ('21', '32', '41', '48')] + [('J4', '1', .15), ('J5', '1', .4), ('J6', '1', .1), ('J7', '1', .1), ('J8', '1', .1), ('J9', '1', .05), ('TP7', '1', .1)]
     R['drop'].append(report('+5V, 2 A shared out over the ports', '+5V', [('D2', '1')], ld, 100))
     R['drop'].append(report('+5V, 1.5 A at the far port (J5)', '+5V', [('D2', '1')], [('J5', '1', 1.5)], 150))
-    R['drop'].append(report('Battery feed J10 -> buck, 6S 2 A out (0.45 A)', 'VBAT', [('J10', '1')], [('U1', '2', .45)], 270))
-    R['drop'].append(report('Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)', 'VBAT', [('J10', '1')], [('U1', '2', .95)], 270))
+    # transistors: the data sheet's worst case, 52 mohm at -10 V and 72 mohm at -4.5 V, plus 40 % for heat
+    R['drop'].append(battery('Battery feed J10 -> buck, 6S 2 A out (0.45 A)', 'J10', .45, .073, 270))
+    R['drop'].append(battery('Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)', 'J10', .95, .1, 270))
     feed = drop.heat.copy()
-    R['drop'].append(report('Battery feed TP1 pad -> buck, 3S flat 1.5 A out', 'VBAT', [('TP1', '1')], [('U1', '2', .95)], 270))
+    R['drop'].append(battery('Battery feed TP1 pad -> buck, 3S flat 1.5 A out', 'TP1', .95, .1, 270))
     R['drop'].append(report('Buck output to D2, 2 A', '+5V_BUCK', [('L1', '2')], [('D2', '2', 2.0)], 60))
     R['drop'].append(report('GND return, 2 A ports -> battery', 'GND', [('J10', '2')], [(a, '6' if a in ('J4', 'J5') else '4', .3) for a in ('J4', 'J5', 'J6', 'J7', 'J8', 'J9')] + [('J1', n, .05) for n in ('22', '31', '42', '47')], 50))
     R['drop'].append(report('+3V3 from the module to the SD card, 0.2 A', '+3V3', [('J2', n) for n in ('23', '34', '43')], [('J11', '4', .2)], 60))

@@ -21,7 +21,7 @@ vias = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
 tracks = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T]
 
 
-POWER = ('VBAT', '+5V_BUCK', 'BUCK_SW')
+POWER = ('VBAT_IN', 'VBAT_FUSED', 'VBAT', '+5V_BUCK', 'BUCK_SW')
 
 
 def min_gap(c, r, net, grow=False):
@@ -46,7 +46,7 @@ def min_gap(c, r, net, grow=False):
 
 for v in vias:                                             # Rail-class vias came out as 0.45 / 0.25: ring only 0.10
     if abs(T(v.GetDrill()) - 0.25) < 0.001:
-        v.SetDrill(MM(0.2))
+        v.SetDrill(MM(0.3))
 moved = 0
 for v in vias:
     c = (T(v.GetPosition().x), T(v.GetPosition().y))

@@ -5,6 +5,7 @@ Board coordinates are mm, origin top-left of the carrier, viewed from the TOP,
 with the Portenta's USB-C connector at the left (x = 0) end.
 """
 
+REV = '0.7'                                 # printed on the board (finish.py) and in the schematic's title block
 BOARD_W, BOARD_H = 68.0, 40.0
 H7_W, H7_H = 66.04, 25.40
 H7_X0, H7_Y0 = (BOARD_W - H7_W) / 2, (BOARD_H - H7_H) / 2   # H7 outline origin on carrier
@@ -88,7 +89,7 @@ GH6 = 'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal'
 SH8 = 'Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal'
 TP15 = 'TestPoint:TestPoint_Pad_1.5x1.5mm'
 TPD15 = 'TestPoint:TestPoint_Pad_D1.5mm'
-TP30 = 'TestPoint:TestPoint_Pad_3.0x3.0mm'
+BATPAD = 'fc:BatteryPad_2.2x2.35mm'
 
 PARTS = []   # dicts: ref, sym, value, fp, pins[(num, name)], nets{num: net}, side, x, y, rot, block
 
@@ -128,12 +129,28 @@ part('Portenta H7 socket', 'J2', 'PORTENTA_J2', 'DF40HC(3.5)-80DS-0.4V(51)',
 
 # ================================================================ Power: 3-6S in, 5.2 V buck
 B = 'Power 3-6S to 5V'
-tp(B, 'TP1', 'VBAT', TP30, 'VBAT', 'B', 2.3, 4.5)
-tp(B, 'TP2', 'GND', TP30, 'GND', 'B', 2.3, 13.6)
+# Battery protection (R0.7).  Both battery inputs, the BAT+ pad (TP1) and the ESC cable (J10-1), join ahead of it:
+#   VBAT_IN -> F1 (4 A fuse) -> VBAT_FUSED -> Q2 || Q3 (P-channel, drain to the battery) -> VBAT, which feeds all the rest.
+# Correct polarity: the body diodes conduct first; within 1 ms R18 / R19 pull the gates to -VBAT/2 (-4.5 V at 9 V, -13 V
+#   at 26 V; limit 20 V) and the channels take over.  If a gate part fails, the body diodes still carry the current in flight.
+# Reversed battery: gates and sources stay at 0 V, both transistors block (60 V parts).  C29 is essential: without it the
+#   plug-in edge couples through the drain-gate capacitance and turns them on for a moment.  10k rather than 100k, so the
+#   gates also let go quickly after unplugging (all cases: scripts/sim/hotplug.py).
+# Two in parallel because a 6S plug-in draws about 100 A for 2 us; each is rated 76 A for 10 us.
+tp(B, 'TP1', 'BAT+', BATPAD, 'VBAT_IN', 'B', 23.9, 38.325)
+tp(B, 'TP2', 'BAT-', BATPAD, 'GND', 'B', 27.4, 38.325)
+two(B, 'F1', 'F', '4A 72V', 'Fuse:Fuse_1206_3216Metric', 'VBAT_IN', 'VBAT_FUSED', 'B', 25.3, 34.6, 0, '1206FA-4A')
+for ref, x in (('Q2', 30.65), ('Q3', 34.4)):
+    part(B, ref, 'PMOS8', 'NTTFS5116PL', 'fc:onsemi_WDFN8_3.3x3.3mm_P0.65mm_511AB',
+         [('1', 'S'), ('2', 'S'), ('3', 'S'), ('4', 'G'), ('5', 'D')],
+         {1: 'VBAT', 2: 'VBAT', 3: 'VBAT', 4: 'VBAT_GATE', 5: 'VBAT_FUSED'}, 'B', x, 35.65, 180, 'NTTFS5116PLTAG')
+two(B, 'R18', 'R', '10k', R0402, 'VBAT', 'VBAT_GATE', 'B', 28.25, 34.5, 270)
+two(B, 'R19', 'R', '10k', R0402, 'VBAT_GATE', 'GND', 'B', 36.74, 36.06, 270)
+two(B, 'C29', 'C', '100n 50V', C0402, 'VBAT', 'VBAT_GATE', 'B', 36.74, 34.2, 270, 'CL05B104KB54PNC')
 two(B, 'D1', 'D', 'SMBJ26A', 'Diode_SMD:D_SMB', 'VBAT', 'GND', 'B', 9.6, 4.5, 0, 'SMBJ26A')
 two(B, 'C1', 'C', '10u 50V', C1206, 'VBAT', 'GND', 'B', 6.6, 9.5, 270)
 # Plug-in damper (R0.5): C2 + C28 sit behind R16, which soaks up the ringing between the battery leads and the
-# ceramics.  Without it a 5S/6S pack plugged straight into TP1/TP2 can take U1 past its 38 V limit (docs/simulation).
+# ceramics.  Without it a 5S/6S pack plugged straight into the battery pads can take U1 past its 38 V limit (docs/simulation).
 two(B, 'R16', 'R', '0.2R 1W', 'Resistor_SMD:R_1206_3216Metric', 'VBAT', 'VBAT_DAMP', 'B', 13.52, 9.54, 270, 'PE1206FRF470R2L')
 two(B, 'C2', 'C', '10u 50V', C1206, 'VBAT_DAMP', 'GND', 'B', 8.92, 9.5, 90)
 two(B, 'C28', 'C', '10u 50V', C1206, 'VBAT_DAMP', 'GND', 'B', 11.24, 9.5, 90)
@@ -241,7 +258,7 @@ conn(B, 'J9', 'I2C', GH4, ['5V', 'SCL', 'SDA', 'GND'],
 # ================================================================ ESC / outputs
 B = 'ESC + outputs'
 conn(B, 'J10', 'ESC 4in1', SH8, ['VBAT', 'GND', 'CURR', 'TLM', 'M1', 'M2', 'M3', 'M4'],   # Betaflight standard
-     ['VBAT', 'GND', 'ESC_CURR', 'ESC_TLM', 'M1', 'M2', 'M3', 'M4'], 'F', 29.5, 36.7, 0)
+     ['VBAT_IN', 'GND', 'ESC_CURR', 'ESC_TLM', 'M1', 'M2', 'M3', 'M4'], 'F', 29.5, 36.7, 0)
 two(B, 'R8', 'R', '100k 1%', R0402, 'VBAT', 'VBAT_SENSE', 'B', 37.0, 29.6)
 two(B, 'R9', 'R', '10k 1%', R0402, 'VBAT_SENSE', 'GND', 'B', 37.0, 31.0)
 two(B, 'C19', 'C', '100n', C0402, 'VBAT_SENSE', 'GND', 'B', 37.0, 32.4)
@@ -315,6 +332,6 @@ M2_HOLES = [(H7_X0 + x, H7_Y0 + y) for x in (2.03, H7_W - 2.03) for y in (2.03, 
 # ---------------------------------------------------------------- routing classes
 # GND and +5V are inner-layer planes (In1 / In2); everything else is Default (0.15 mm).
 NETCLASSES = {
-    'Power': ['VBAT', 'VBAT_DAMP', '+5V_BUCK', 'BUCK_SW'],
+    'Power': ['VBAT_IN', 'VBAT_FUSED', 'VBAT', 'VBAT_DAMP', '+5V_BUCK', 'BUCK_SW'],
     'Rail': ['+5V', 'GND', '+3V3', '+3V3_SENS', 'V_SDCARD', 'BUZZ_N'],
 }

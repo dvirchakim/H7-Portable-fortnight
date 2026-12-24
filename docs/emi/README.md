@@ -9,7 +9,7 @@ LISN, GPS C/N0 desense test). Current layout results (`out/emi.rpt`):
 |---|---|
 | Signal copper on the GND plane (In1) | 0 mm — OK |
 | Fast signals within 1 mm of the edge | none — OK |
-| GND stitching gap round the edge | 6.1 mm — OK |
+| GND stitching gap round the edge | 6.8 mm, at the battery pads — OK |
 | Buck switch-node copper | 19.0 mm² — OK |
 | Buck input loop (centre-to-centre) | 4.0 mm (was 11) — at the limit |
 | Fast-signal vias > 5 mm from a bypass cap | 22 of 35 — review |

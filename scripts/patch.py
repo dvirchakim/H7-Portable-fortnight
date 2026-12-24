@@ -20,7 +20,7 @@ T = pcbnew.ToMM
 S = 0.05                     # grid
 CLR = 0.17                   # a little over the 0.16 rule
 SAME = 0.16                  # new via to a pad / via of its own net (JLCDFM measures those gaps too)
-VR, VDRILL = 0.25, 0.2
+VR, VDRILL = 0.25, 0.3
 EDGE = 0.5
 CU = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
 LCOST = [1.0, 3.0, 2.0, 1.0]  # keep patches off the planes where possible
@@ -132,7 +132,7 @@ def rip(net, x, y, r):
     print('rip', net, 'removed', n)
 
 
-POWER = ('VBAT', '+5V_BUCK', 'BUCK_SW')       # 'Power' net class: 0.2 mm clearance
+POWER = ('VBAT_IN', 'VBAT_FUSED', 'VBAT', '+5V_BUCK', 'BUCK_SW')       # 'Power' net class: 0.2 mm clearance
 
 
 def cl(n, net):

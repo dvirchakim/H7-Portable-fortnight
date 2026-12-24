@@ -17,7 +17,7 @@ PLANE_NETS = ('GND', '+5V')
 NARROW = 'narrow' in sys.argv          # last-resort pass: 0.127 mm stubs at minimum clearance
 CLR = 0.165 if NARROW else 0.18        # mm, a little over the 0.16 rule (JLCDFM warns below 0.15)
 EDGE = 0.5
-VIA_D, VIA_DRILL = 0.5, 0.2
+VIA_D, VIA_DRILL = 0.5, 0.3
 T = pcbnew.ToMM
 
 
@@ -309,7 +309,9 @@ for zname, zlayer in (() if 'nopour' in sys.argv else (('+5V_POUR_B', pcbnew.B_C
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)   # no floating +5V copper
     ol = z.Outline()
     ol.NewOutline()
-    for x, y in [(BX0 + 0.3, BY0 + 0.3), (BX1 - 0.3, BY0 + 0.3), (BX1 - 0.3, BY1 - 0.3), (BX0 + 0.3, BY1 - 0.3)]:
+    # B.Cu: stop 0.3 mm inside emi_fix.py's 2.5 mm GND ring; zone priority alone let them overlap (r06_pour_fix.py)
+    m = 2.8 if zlayer == pcbnew.B_Cu else 0.55             # 0.5 mm from the edge: see r07_edge.py
+    for x, y in [(BX0 + m, BY0 + m), (BX1 - m, BY0 + m), (BX1 - m, BY1 - m), (BX0 + m, BY1 - m)]:
         ol.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
     board.Add(z)
 

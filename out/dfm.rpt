@@ -15,7 +15,7 @@ In2.Cu  trace-trace      DIFFERENT nets                0        9    0.129
 In2.Cu  pad/via-trace    DIFFERENT nets                0        0        -
 In2.Cu  pad/via-pad/via  DIFFERENT nets                0        0        -
 In2.Cu  pad/via-pad/via  same net                      0        0        -
-annular ring (vias)                                    0       64    0.125
+annular ring (vias)                                   63      215    0.075
 F silkscreen to pad                                    0        0        -
 F silkscreen to hole                                   0        0        -
 F silkscreen line width                                0        0    0.160

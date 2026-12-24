@@ -86,22 +86,26 @@ for ref in ('J1', 'J2'):
                for p, (lx, ly) in local.items())
     land = land and abs(max(ly for lx, ly in local.values()) - min(ly for lx, ly in local.values()) - 15.6) < TOL
     bad = set()
+    r = pcbnew.FromMM(9)                               # the socket is 17 mm long: only F.Cu copper this close can matter
+    c = fp.GetPosition()
+    near = lambda o: o.IsOnLayer(pcbnew.F_Cu) and o.GetBoundingBox().Intersects(pcbnew.BOX2I(pcbnew.VECTOR2I(c.x - r, c.y - r), pcbnew.VECTOR2I(2 * r, 2 * r)))
+    tracks = [t for t in board.GetTracks() if near(t)]
+    pours = [(z, z.GetFilledPolysList(pcbnew.F_Cu)) for z in board.Zones() if not z.GetIsRuleArea() and z.IsOnLayer(pcbnew.F_Cu)]
+    pads = [(f, q) for f in board.GetFootprints() for q in f.Pads() if near(q)]
     for p, (lx, ly) in local.items():
         for sx, dy in SAMPLES:
             if (sx > 0) != (lx > 0):
                 continue
             pt = to_board(sx, ly + dy)
-            for t in board.GetTracks():
-                if t.IsOnLayer(pcbnew.F_Cu) and t.GetNetCode() != p.GetNetCode() and t.HitTest(pt, 0):
+            for t in tracks:
+                if t.GetNetCode() != p.GetNetCode() and t.HitTest(pt, 0):
                     bad.add((t.GetNetname(), p.GetNumber()))
-            for z in board.Zones():
-                if not z.GetIsRuleArea() and z.IsOnLayer(pcbnew.F_Cu) and z.GetNetCode() != p.GetNetCode() \
-                        and z.GetFilledPolysList(pcbnew.F_Cu).Contains(pt):
+            for z, copper in pours:
+                if z.GetNetCode() != p.GetNetCode() and copper.Contains(pt):
                     bad.add((z.GetNetname() + ' pour', p.GetNumber()))
-            for f in board.GetFootprints():
-                for q in f.Pads():
-                    if q.IsOnLayer(pcbnew.F_Cu) and q.GetNetCode() != p.GetNetCode() and q.HitTest(pt):
-                        bad.add((f.GetReference() + '-' + q.GetNumber(), p.GetNumber()))
+            for f, q in pads:
+                if q.GetNetCode() != p.GetNetCode() and q.HitTest(pt):
+                    bad.add((f.GetReference() + '-' + q.GetNumber(), p.GetNumber()))
     ok = ok and land and not bad
     print('  %s: pads per drawing: %s; foreign copper in the hatched area: %s' % (
         ref, land, ', '.join('%s at pin %s' % b for b in sorted(bad)) or 'none'))

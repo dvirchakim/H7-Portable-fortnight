@@ -166,10 +166,10 @@
   "rms": 0.0
  },
  "C40735": {
-  "deg": 0,
+  "deg": 270,
   "tx": 0,
   "ty": 0,
-  "note": "NOT compared with JLCPCB's footprint: check SW1 in the placement preview (a 180 degree turn is electrically harmless)"
+  "note": "read from the JLCPCB placement preview 2026-12-24 (at deg 0 it sat 90 degrees off); JLC draws pins 1-2 along the bottom, ours down the left side: same turn as SOIC-8 C12084"
  },
  "C723709": {
   "deg": 0,
@@ -256,5 +256,24 @@
   "ty": 0,
   "rms": 0.015,
   "note": "our fc footprint was drawn in JLC/EasyEDA orientation (pin 1 left, upper); JLC rows at 0.78 mm vs Bosch 0.7625 mm"
+ },
+ "C307331": {
+  "deg": 0,
+  "tx": 0,
+  "ty": 0,
+  "rms": 0.06
+ },
+ "C2937379": {
+  "deg": 0,
+  "tx": 0,
+  "ty": 0,
+  "rms": 0.045
+ },
+ "C513050": {
+  "deg": 180,
+  "tx": 0,
+  "ty": 0,
+  "rms": 0.095,
+  "note": "JLC draws the leads 1-4 along the bottom, left to right, as onsemi's TOP VIEW; ours follows onsemi's soldering footprint, leads up, 4 3 2 1 from left to right"
  }
 }

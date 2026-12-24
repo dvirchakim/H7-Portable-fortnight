@@ -132,7 +132,7 @@ def bridge(b, net):
                                 v = pcbnew.PCB_VIA(b)
                                 v.SetPosition(p)
                                 v.SetWidth(MM(0.5))
-                                v.SetDrill(MM(0.2))
+                                v.SetDrill(MM(0.3))
                                 v.SetViaType(pcbnew.VIATYPE_THROUGH)
                                 v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
                                 v.SetNet(b.FindNet(net))

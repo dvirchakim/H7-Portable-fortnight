@@ -1,7 +1,16 @@
 ** Drc report for C:\Users\dvirc\CascadeProjects\justnew\portenta_drone_fc\portenta_drone_fc.kicad_pcb **
-** Created on 2026-12-24 01:12:12 **
+** Created on 2026-12-24 14:18:42 **
 
-** Found 101 DRC violations **
+** Found 108 DRC violations **
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(0.8500 mm, 9.1000 mm): Via [GND] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(67.1500 mm, 30.6000 mm): Via [GND] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; Severity: warning
+    @(67.1500 mm, 9.3500 mm): Via [GND] on F.Cu - B.Cu
 [courtyards_overlap]: Courtyards overlap
     Rule: board setup constraints courtyard; Severity: error
     @(64.9900 mm, 9.3300 mm): Footprint H7
@@ -10,6 +19,9 @@
     Rule: board setup constraints courtyard; Severity: error
     @(64.9900 mm, 30.6700 mm): Footprint H8
     @(61.3000 mm, 20.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(54.2000 mm, 36.7000 mm): Footprint FID3
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(66.9000 mm, 21.1000 mm): Footprint C23
@@ -109,6 +121,9 @@
 [lib_footprint_mismatch]: Footprint 'Hirose_DF40HC(3.5)-80DS-0.4V_2x40_P0.4mm' does not match copy in library 'fc'.
     Local override; Severity: warning
     @(61.3000 mm, 20.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(57.2000 mm, 12.4500 mm): Footprint FID1
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
     Local override; Severity: warning
     @(60.3000 mm, 3.2000 mm): Footprint J5
@@ -118,18 +133,15 @@
 [lib_footprint_issues]: The current configuration does not include the library 'TestPoint'.
     Local override; Severity: warning
     @(60.2000 mm, 38.0000 mm): Footprint TP7
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
-    Local override; Severity: warning
-    @(2.4500 mm, 13.7000 mm): Footprint FID2
 [lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
     Local override; Severity: warning
     @(34.0000 mm, 2.0000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(2.4500 mm, 14.2000 mm): Footprint FID2
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
     Local override; Severity: warning
     @(26.0000 mm, 27.4000 mm): Footprint R6
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
-    Local override; Severity: warning
-    @(54.4500 mm, 12.9500 mm): Footprint FID1
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
     Local override; Severity: warning
     @(65.2000 mm, 12.6000 mm): Footprint R17
@@ -142,24 +154,24 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(48.2000 mm, 27.0000 mm): Footprint C17
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
-    Local override; Severity: warning
-    @(54.2000 mm, 36.9500 mm): Footprint FID3
 [lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
     Local override; Severity: warning
     @(18.7500 mm, 4.7500 mm): Footprint H1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(8.9200 mm, 9.5000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+[lib_footprint_mismatch]: Footprint 'onsemi_WDFN8_3.3x3.3mm_P0.65mm_511AB' does not match copy in library 'fc'.
     Local override; Severity: warning
-    @(64.7000 mm, 2.4500 mm): Footprint FID4
+    @(34.4000 mm, 35.6500 mm): Footprint Q3
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(49.6000 mm, 21.4000 mm): Footprint C22
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
     Local override; Severity: warning
     @(13.9600 mm, 12.7600 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(28.2500 mm, 34.5000 mm): Footprint R18
 [lib_footprint_issues]: The current configuration does not include the library 'Inductor_SMD'.
     Local override; Severity: warning
     @(8.6000 mm, 22.2000 mm): Footprint L1
@@ -169,12 +181,15 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(37.0000 mm, 32.4000 mm): Footprint C19
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+[lib_footprint_mismatch]: Footprint 'BatteryPad_2.2x2.35mm' does not match copy in library 'fc'.
     Local override; Severity: warning
-    @(62.9500 mm, 36.7000 mm): Footprint FID6
+    @(23.9000 mm, 38.3250 mm): Footprint TP1
 [lib_footprint_issues]: The current configuration does not include the library 'Jumper'.
     Local override; Severity: warning
     @(26.4000 mm, 27.6000 mm): Footprint JP1
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(2.4500 mm, 3.7000 mm): Footprint FID5
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(24.5000 mm, 10.4000 mm): Footprint C9
@@ -202,6 +217,12 @@
 [lib_footprint_issues]: The current configuration does not include the library 'TestPoint'.
     Local override; Severity: warning
     @(26.1000 mm, 32.2000 mm): Footprint TP10
+[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
+    Local override; Severity: warning
+    @(25.3000 mm, 34.6000 mm): Footprint F1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(36.7400 mm, 36.0600 mm): Footprint R19
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(14.0000 mm, 17.6000 mm): Footprint C5
@@ -214,6 +235,12 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
     Local override; Severity: warning
     @(24.5000 mm, 23.0000 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(57.7000 mm, 37.4500 mm): Footprint FID6
+[lib_footprint_mismatch]: Footprint 'BatteryPad_2.2x2.35mm' does not match copy in library 'fc'.
+    Local override; Severity: warning
+    @(27.4000 mm, 38.3250 mm): Footprint TP2
 [lib_footprint_issues]: The current configuration does not include the library 'TestPoint'.
     Local override; Severity: warning
     @(28.6000 mm, 32.2000 mm): Footprint TP11
@@ -223,9 +250,6 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(6.6000 mm, 9.5000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
-    Local override; Severity: warning
-    @(2.4500 mm, 20.4500 mm): Footprint FID5
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
     Local override; Severity: warning
     @(37.0000 mm, 31.0000 mm): Footprint R9
@@ -241,9 +265,6 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
     Local override; Severity: warning
     @(42.6000 mm, 32.2000 mm): Footprint R13
-[lib_footprint_issues]: The current configuration does not include the library 'TestPoint'.
-    Local override; Severity: warning
-    @(2.3000 mm, 4.5000 mm): Footprint TP1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(39.8000 mm, 31.0000 mm): Footprint C20
@@ -259,6 +280,9 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(4.0000 mm, 17.1000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library 'Fiducial'.
+    Local override; Severity: warning
+    @(65.2000 mm, 2.4500 mm): Footprint FID4
 [lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_SMD'.
     Local override; Severity: warning
     @(58.9000 mm, 8.3000 mm): Footprint SW1
@@ -267,13 +291,16 @@
     @(8.6000 mm, 15.2000 mm): Footprint U1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(36.7400 mm, 34.2000 mm): Footprint C29
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(11.2000 mm, 26.6000 mm): Footprint C7
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
-    @(13.9000 mm, 26.9000 mm): Footprint C26
+    @(11.2000 mm, 26.6000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(11.2000 mm, 26.6000 mm): Footprint C7
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(49.6000 mm, 18.0000 mm): Footprint C21
@@ -292,9 +319,6 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(6.6000 mm, 26.6000 mm): Footprint C6
-[lib_footprint_issues]: The current configuration does not include the library 'TestPoint'.
-    Local override; Severity: warning
-    @(2.3000 mm, 13.6000 mm): Footprint TP2
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_Card'.
     Local override; Severity: warning
     @(59.0000 mm, 20.0000 mm): Footprint J11
@@ -304,8 +328,6 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(11.2400 mm, 9.5000 mm): Footprint C28
-[copper_sliver]: Copper sliver (B.Cu)
-    Local override; Severity: warning
 
 ** Found 0 unconnected pads **
 

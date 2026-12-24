@@ -10,8 +10,11 @@
   "C:\\Program Files\\KiCad\\7.0\\bin\\python.exe" scripts/finish.py
 """
 import os
+import sys
 import math
 import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import design as D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCB = os.path.join(ROOT, 'portenta_drone_fc.kicad_pcb')
@@ -23,7 +26,7 @@ QR_CAPTION = 'github.com/dvirchakim'
 SIZE = [1.0]                 # text height in use (1.0 mm, 0.8 mm as a last resort)
 # Board name / revision / date, as production boards carry.  No "Arduino" or "Portenta" on the board:
 # Arduino's trademark guide forbids its marks on third-party boards (text may say "for Arduino® Portenta H7").
-BOARD_ID = 'FC CARRIER  R0.6  2026-12'
+BOARD_ID = 'FC CARRIER  R%s  2026-12' % D.REV
 
 board = pcbnew.LoadBoard(PCB)
 bb = board.GetBoardEdgesBoundingBox()
@@ -242,8 +245,13 @@ def fits(side, px, py, w, h, loose=False):
     return r
 
 
-def place(side, t, anchor, maxgap=3.0, forced=None):
-    """anchor = rectangle the label belongs to; False = no room (label hidden)"""
+def rect_gap(a, b):
+    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0))
+
+
+def place(side, t, anchor, maxgap=3.0, forced=None, own=False):
+    """anchor = rectangle the label belongs to; own: it must sit nearer to that part than to any other;
+    False = no room (label hidden)"""
     t.SetVisible(True)
     x0, y0, x1, y1 = anchor
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -264,6 +272,8 @@ def place(side, t, anchor, maxgap=3.0, forced=None):
             if best is not None and sc >= best[0]:
                 continue
             r = fits(side, px, py, w, h, loose=sc < 0)
+            if r and own and any(rect_gap(r, o) < rect_gap(r, anchor) for o in BODY[side] if o != anchor):
+                r = None
             if r:
                 best = (sc, ang, px, py, r)
     if not best:
@@ -407,6 +417,21 @@ for ref, name in PORT_MAP.items():
     board.Add(t)
     do(pcbnew.B_Cu, t, rect_of(fp.GetBoundingBox(False, False)), 'port map "%s"' % name, maxgap=4.0)
 
+# battery polarity right above the pads TP1 / TP2; seen from below it reads "-  BAT  +"
+for a, b in (((22.95, 36.3), (23.95, 36.3)), ((23.45, 35.8), (23.45, 36.8)), ((27.35, 36.3), (28.35, 36.3))):
+    silk_seg(pcbnew.B_SilkS, a, b)
+    placed[pcbnew.B_Cu].append((min(a[0], b[0]) - 0.3, min(a[1], b[1]) - 0.3, max(a[0], b[0]) + 0.3, max(a[1], b[1]) + 0.3))
+t = pcbnew.PCB_TEXT(board)
+t.SetText('BAT')
+t.SetLayer(pcbnew.B_SilkS)
+t.SetMirrored(True)
+t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+t.SetTextThickness(MM(SILK_W))
+t.SetPosition(pcbnew.VECTOR2I(MM(25.65), MM(36.34)))
+board.Add(t)
+placed[pcbnew.B_Cu].append(rect_of(t.GetBoundingBox(), 0.05))
+stats['placed'] += 1
+
 t = pcbnew.PCB_TEXT(board)                         # boot switch: both poles off in normal use (docs/portenta-x8)
 t.SetText('OFF=FLY')
 t.SetLayer(pcbnew.B_SilkS)
@@ -434,8 +459,9 @@ for fp in sorted(board.GetFootprints(), key=prio):
     ref = fp.GetReference()
     side = fp.GetLayer()
     jobs = []
-    if ref.startswith('H') or ref.startswith('FID') or ref in ('J1', 'J2'):   # holes / fiducials: no label
+    if ref.startswith('H') or ref.startswith('FID') or ref in ('J1', 'J2', 'TP1', 'TP2'):   # no label (TP1 / TP2: see above)
         fp.Reference().SetVisible(False)
+        fp.Value().SetVisible(False)
         continue
     if ref.startswith('TP'):                          # show what the pad is, not its number
         fp.Reference().SetVisible(False)
@@ -454,7 +480,7 @@ for fp in sorted(board.GetFootprints(), key=prio):
             for pad in fp.Pads():
                 pr = rect_of(pad.GetBoundingBox())
             kw['forced'] = ((pr[0] + pr[2]) / 2, pr[1] - SILK_CLR - 0.05 - 0.5)     # just above its own pad
-        do(side, t, anchor, '%s "%s"' % (ref, t.GetText()), **kw)
+        do(side, t, anchor, '%s "%s"' % (ref, t.GetText()), own=not ref.startswith(('TP', 'J')), **kw)
 
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 for parent, item in REMOVE:

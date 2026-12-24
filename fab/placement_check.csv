@@ -19,6 +19,7 @@ C25,C52923,B,0,0,0.000,180,0.0000,
 C26,C45783,B,90,0,0.000,90,0.0000,
 C27,C45783,B,90,0,0.000,90,0.0000,
 C28,C13585,B,90,0,0.000,90,0.0000,
+C29,C307331,B,-90,0,0.000,270,0.0000,
 C3,C14663,B,-90,0,0.000,270,0.0000,
 C4,C52923,B,90,0,0.000,90,0.0000,
 C5,C1525,B,90,0,0.000,90,0.0000,
@@ -31,6 +32,7 @@ D2,C8678,B,0,0,0.000,180,0.0000,"JLC pad 1 = cathode, as ours"
 D3,C2286,F,90,0,0.000,90,0.0000,JLC pad 1 = ANODE (ours: cathode); matched cathode to cathode
 D4,C81598,B,0,0,0.000,180,0.0000,"JLC pad 1 = cathode, as ours"
 D5,C2290,F,90,0,0.000,90,0.0000,JLC pad 1 = ANODE (ours: cathode); matched cathode to cathode
+F1,C2937379,B,0,0,0.000,180,0.0000,
 J1,C3641790,F,0,90,0.000,90,0.0000,"body symmetric, long axis aligned; JLC's pad numbering is the mirror of ours, which does not matter: each socket contact joins the pad under it to the H7 pin above it"
 J10,C160407,F,0,0,0.063,0,0.0000,
 J11,C585350,B,90,180,0.116,270,0.0000,JLC footprint drawn rotated 180
@@ -43,6 +45,8 @@ J8,C189895,F,0,0,0.250,0,0.0000,JLC origin 0.25 mm off ours
 J9,C189895,F,0,0,0.250,0,0.0000,JLC origin 0.25 mm off ours
 L1,C2847478,B,0,0,0.000,180,0.0000,
 Q1,C8545,B,0,180,0.021,0,0.0000,SOT-23 drawn rotated 180
+Q2,C513050,B,180,180,0.000,180,0.0000,"JLC draws the leads 1-4 along the bottom, left to right, as onsemi's TOP VIEW; ours follows onsemi's soldering footprint, leads up, 4 3 2 1 from left to right"
+Q3,C513050,B,180,180,0.000,180,0.0000,"JLC draws the leads 1-4 along the bottom, left to right, as onsemi's TOP VIEW; ours follows onsemi's soldering footprint, leads up, 4 3 2 1 from left to right"
 R1,C25741,B,90,0,0.000,90,0.0000,
 R10,C25744,B,0,0,0.000,180,0.0000,
 R12,C11702,B,90,0,0.000,90,0.0000,
@@ -51,6 +55,8 @@ R14,C11702,F,90,0,0.000,90,0.0000,
 R15,C25879,F,90,0,0.000,90,0.0000,
 R16,C723709,B,-90,0,0.000,270,0.0000,
 R17,C11702,F,0,0,0.000,0,0.0000,
+R18,C25744,B,-90,0,0.000,270,0.0000,
+R19,C25744,B,-90,0,0.000,270,0.0000,
 R2,C25794,B,90,0,0.000,90,0.0000,
 R3,C25752,B,90,0,0.000,90,0.0000,
 R4,C25744,F,0,0,0.000,0,0.0000,
@@ -59,7 +65,7 @@ R6,C25879,F,0,0,0.000,0,0.0000,
 R7,C25079,B,0,0,0.000,180,0.0000,
 R8,C25741,B,0,0,0.000,180,0.0000,
 R9,C25744,B,0,0,0.000,180,0.0000,
-SW1,C40735,B,-90,0,0.000,270,0.0000,NOT compared with JLCPCB's footprint: check SW1 in the placement preview (a 180 degree turn is electrically harmless)
+SW1,C40735,B,-90,270,0.000,180,0.0000,"read from the JLCPCB placement preview 2026-12-24 (at deg 0 it sat 90 degrees off); JLC draws pins 1-2 along the bottom, ours down the left side: same turn as SOIC-8 C12084"
 U1,C841384,B,0,0,0.000,180,0.0000,
 U2,C2862740,B,0,180,0.000,0,0.0000,"SOT-23-5 drawn rotated 180; JLC rows at 1.1 mm vs our 1.1375, both symmetric about the origin, so no offset"
 U3,C22459454,F,0,0,0.000,0,0.0000,

@@ -80,6 +80,8 @@
    - **Top side:** hardware reaches up to 0.65 mm under the H7's edge, so everything on top,
      including the screw tip, must stay **under 3.5 mm tall**. A standard M3 nut (2.4 mm) or a
      thin one (1.8 mm) is fine. A standoff going up is not: it would hit the H7.
+   - **Copper under the hardware (2026-12-24):** none under M3 nuts and standoffs, only GND under M2 screw heads and nuts. Signal
+     tracks start 3.2 mm from the M3 hole centres, so use nylon washers rather than wider metal ones.
    - So the carrier is the top board of a stack: standoffs go below it only.
 7. ~~Schematic ERC~~ **Checked 2026-11-15** with `scripts/erc.py`. KiCad 7's command line has no
    ERC, and the GUI would pop windows.
@@ -87,7 +89,7 @@
      that can fire on it are checked directly: pins not connected, dangling labels or flags,
      single-pin nets, duplicate references, and symbols that differ from `fc.kicad_sym`.
    - The script also compares every pad's net, value, footprint and schematic link with the PCB.
-   - **Result: 0 violations** (rev 0.6, re-run 2026-12-24). 84 symbols, 399 pins, 66 nets and 108 no-connect flags, and
+   - **Result: 0 violations** (rev 0.7, re-run 2026-12-24). 90 symbols, 417 pins, 69 nets and 108 no-connect flags, and
      the schematic and PCB agree pad for pad. A planted fault (one missing no-connect flag and
      one renamed label) is caught.
    - The check found that U4 and C14 had lost their schematic link, which is now fixed, and
@@ -101,11 +103,13 @@
      comes from a 2025 report whose preview "looked messed up".
    - For every bottom part except **U6** (SOIC-8, offset 270) and **J11** (microSD, KiCad
      rotation 90), all the candidate rules give the same answer, so only those two can be wrong.
-   - In the preview, described in top-view terms (left = battery-pad edge, right = microSD
+   - In the preview, described in top-view terms (left = regulator edge, where the module's USB is; right = microSD
      edge, "J5 edge" = y 0):
      - **U1, U2, U6:** pin 1 is at the corner nearest the left edge and away from the J5 edge.
      - **Q1:** gate (pin 1) on the left, drain alone towards the J5 edge.
      - **D1, D2, D4:** cathode band towards the left edge.
+     - **Q2, Q3 (rev 0.7):** the four separate legs point towards the J5 edge, the big tab towards the ESC connector's edge,
+       pin 1 at the corner nearest the left edge.
      - **J11:** card slot opening towards the right edge.
      - If U6 or J11 shows 180° off, add 180 to that line of `fab/jlcpcb_cpl.csv`.
 9. ~~Power stage hand review~~ **Done 2026-11-15**, against TI's LMR33630 layout guidance.
@@ -114,7 +118,7 @@
    - **Input caps:** the 100 nF hot-loop cap C3 sits 1.9 mm from VIN/PGND. The 10 µF cap C1
      is about 6 mm away through the inner layer, which is acceptable at 400 kHz.
    - **Fixed:**
-     - U1's exposed pad had **no thermal vias**. It now has 4 GND vias, 0.2 mm drill, into the
+     - U1's exposed pad had **no thermal vias**. It now has 4 GND vias, 0.3 mm drill (0.2 mm before 2026-12-24), into the
        In1 ground plane. The top row would hit the inner-layer battery track.
      - Power tracks were 0.5 mm and are now widened wherever clearance allows, checked against
        the exact pad outlines (`scripts/power_copper.py`):
@@ -129,14 +133,15 @@
      used to say 3 A).
      - D2 (SS34, SMA) drops about 0.45 V and dissipates about 0.9 W at 2 A.
      - The switch node (0.65 mm, 1 oz outer) carries about 2.4 A for a 20 °C rise.
-     - The weakest link is the 0.8 mm inner battery track (half-ounce copper). At 2 A out it
-       carries about 0.8 A from 6S but about 1.2 A from a flat 3S pack, so 3S is derated.
+     - The weakest link is the inner battery track (half-ounce copper): 42 mm at 0.5 mm wide from Q2 and Q3 to the regulator,
+       then 0.8 mm. At 2 A out it carries about 0.5 A from 6S but about 1.3 A from a flat 3S pack, so 3S is derated.
+       Since rev 0.7 all battery current takes this way; it warms by 4.4 °C at the 3S rating, 18 °C at a 3 A peak.
      - For more current, use a bigger Schottky or an ideal-diode controller, and 1 oz inner
        copper, in the next revision.
    - TVS D1 (SMBJ26A) clamps at up to 42 V at its full pulse current, above U1's 38 V absolute
      maximum. A lower TVS would conduct on a full 6S pack (25.2 V). **Simulated 2026-12-24:** the
-     input ceramics alone do not absorb a plug-in spike, they cause it. Rev 0.5 adds a damper (R16 with
-     C2 and C28) that keeps a 6S plug-in at 35 V or less. See [Simulation](../simulation/README.md).
+     input ceramics alone do not absorb a plug-in spike, they cause it. Rev 0.5 added a damper (R16 with
+     C2 and C28), and with the protection of rev 0.7 a 6S plug-in stays at 27 V or less. See [Simulation](../simulation/README.md).
    - **Rip-up routes:** UART1 and M1–M4 are DRC-clean and fine at their speeds.
      - UART1 runs 58 mm on In2 (the +5V plane), which cuts slots in the bottom layer's
        reference plane.
@@ -145,14 +150,34 @@
      - The real cost is the SD-card lines. SDC_CLK runs 20 mm over gaps. That is in the
        next-revision EMI list (move UART1 off In2, then re-route the SD bus over solid plane).
 
+10. **Wiring rebuilt from the factory files: done 2026-12-24, and it found a +5V to GND short** in every zip made before then
+    (see [rev 0.6](../rev-0.6/README.md)). `python scripts/gerber_netcheck.py` reads only the Gerber and drill files, joins the
+    copper through the plated holes and compares all 417 pads and 69 nets with `design.py`. It also checks the gaps
+    between nets, hole rings, hole sizes, mask openings, paste, copper under the screws and copper near the board edge.
+    - **Result on the current zip: PASS.** Smallest gap 0.11 mm, smallest hole ring 0.073 mm (JLCPCB's 0.3 mm option: 0.075).
+    - `--selftest` plants a short, an open, copper at the edge and a missing mask opening; all four are caught.
+    - **Run it on every zip before uploading.** KiCad 7's DRC cannot see pours of different priority overlapping.
+11. **Pin and part cross-check, 2026-12-24.** All 37 BOM part numbers match JLCPCB's own part descriptions (value, voltage, package;
+    R2 51 k and R3 12 k set 5.25 V). Pinouts read again from the makers: TI LMR33630 (DDA), TPS7A20 (DBV), SN65HVD230 (D),
+    REF31xx (DBZ); TDK DS-000577 for the ICM-45686; Bosch DS004-13 for the BMP581. The 2N7002 and microSD pins match KiCad's library.
+    All 63 module pins used (J1-67, J2-1 and J2-3 included) carry the same signal on Arduino's Portenta Breakout.
+12. **Battery protection (rev 0.7), 2026-12-24.** Q2 and Q3 (onsemi NTTFS5116PL, data sheet rev 3): pins 1-3 source, 4 gate, 5-8 and
+    tab drain. The drain faces the battery and the source the board, so their built-in diode points towards the board.
+    - **Pin order:** seen from above, onsemi's drawing counts 1 to 4 from left to right along the lower edge, and so does JLCPCB's
+      footprint. The first draft of ours was mirrored; the comparison with JLCPCB's footprint caught it. Repeat it for every new part.
+    - **Limits:** gate at most 13 V (limit 20 V), 58 V across a blocking transistor while the leads ring (limit 60 V, and they are
+      rated to absorb far more than this surge), 69 A each at plug-in (limit 76 A for 10 µs).
+
 ## Bring-up / production test
 
-1. Unpowered: no short between VBAT, +5V, +3V3, +3V3_SENS and GND.
-2. 12 V, 100 mA current limit on VBAT: +5V_BUCK about 5.25 V, +5V about 4.9 V (after the SS34),
-   +3V3_SENS 3.3 V; note the idle current.
-3. Plug-in test: scope VBAT at U1 while plugging in a 3S, then a 6S pack. Expect 35 V or less, and R16 still 0.2 ohm
+1. Unpowered: no short between the BAT+ pad, VBAT (C1), +5V, +3V3, +3V3_SENS and GND. F1 reads under 0.1 ohm.
+2. **Reversed supply first:** 12 V, 100 mA limit, + on the "-" pad and - on the "+" pad, no module fitted. The current must be 0
+   and VBAT (C1) must stay at 0 V.
+3. Right way round, 12 V, 100 mA limit, no module fitted: VBAT within 0.1 V of the supply (0.6 V lower means Q2 and Q3 do not switch on), +5V_BUCK about 5.25 V,
+   +5V about 4.9 V (after the SS34), +3V3_SENS 3.3 V; note the idle current.
+4. Plug-in test: scope VBAT at U1 while plugging in a 3S, then a 6S pack. Expect 27 V or less, and R16 still 0.2 ohm
    after 20 plug-ins.
-4. SW1: both OFF, J2-1 and J2-3 not at 3.3 V; each pole ON, its pin reads 2.75 V or more with a module fitted.
-5. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
+5. SW1: both OFF, J2-1 and J2-3 not at 3.3 V; each pole ON, its pin reads 2.75 V or more with a module fitted.
+6. H7 fitted: SWD connects; I2C scan finds the BMP581 at 0x46 (CHIP_ID 0x50); IMU WHO_AM_I over SPI; microSD
    write/read; CAN loopback with a second node; UART loopbacks; PWM outputs on a scope;
    calibrate VBAT_SENSE; buzzer and both LEDs.

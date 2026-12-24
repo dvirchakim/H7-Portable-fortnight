@@ -20,10 +20,10 @@ MPN_BY_FP = {                            # parts whose MPN is implied by the foo
     'JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal': 'SM08B-SRSS-TB',
 }
 
-LCSC = {                                 # BOM comment -> LCSC part (all prices / stock re-checked 2026-12-23)
+LCSC = {                                 # BOM comment -> LCSC part (all prices / stock re-checked 2026-12-23 / 24)
     # basic parts (no setup fee)
     '100n': 'C1525', '1u': 'C52923', '2.2u': 'C12530', '10u': 'C15850', '22u 25V': 'C45783',   # Samsung CL21A226MAQNNNE, 25 V X5R
-    '100n 50V': 'C14663', '10u 50V': 'C13585',
+    '100n 50V': 'C14663', '10u 50V': 'C13585', 'CL05B104KB54PNC': 'C307331',   # the last one: 100n 50 V in 0402
     '1k': 'C11702', '2.2k': 'C25879', '10k': 'C25744', '10k 1%': 'C25744', '100k': 'C25741',
     '100k 1%': 'C25741', '120R': 'C25079', '51k 1%': 'C25794', '12k 1%': 'C25752',
     '0R': 'C17168',
@@ -38,6 +38,9 @@ LCSC = {                                 # BOM comment -> LCSC part (all prices 
                                              #  fits the same pads; BMI270, ICM-42607, MPU-6500, IIM-42652 ...);
                                              #  ICM-42688-P C1850418 is $25, 11 in stock; cheap '42688' = HXY copies
     'PE1206FRF470R2L': 'C723709',            # YAGEO 0.2 ohm 1 W 1206, plug-in damper (19.5k in stock 2026-12-24)
+    '1206FA-4A': 'C2937379',                 # prosemi 4 A 72 V fast fuse, melting I2t 1.745 A2s, opens up to 150 A at 32 V (7.8k in
+                                             #  stock 2026-12-24); same size: Littelfuse 0466004.NRHF C187596, 32 V, 50 A
+    'NTTFS5116PLTAG': 'C513050',             # onsemi P-channel -60 V 52 mohm, reverse-battery pair (6.5k in stock 2026-12-24)
     'DSHP02TSGET': 'C40735',                 # 2-pole DIP switch (10.1k in stock 2026-12-24)
     'REF3125AIDBZR': 'C33297',               # TI 2.5 V series reference for ADC VREF+ (29.9k in stock 2026-11-15)
     'BMP581': 'C5362283',                    # Bosch barometer (R0.4, replaced the TE MS5607 C97627 on cost). JLCPCB

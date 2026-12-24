@@ -1,15 +1,25 @@
-pass hot-plug: 6S pack straight to the pads                                      31.8 V
-pass hot-plug: 6S, worst-case TVS                                                32.0 V
-pass hot-plug: 6S, no capacitance loss with voltage                              30.4 V
-pass hot-plug: 6S, strong capacitance loss                                       32.3 V
-pass hot-plug: 6S on 1 m leads                                                   35.3 V
-pass hot-plug: 6S, R16 20 % low                                                  30.8 V
-pass hot-plug: 6S, R16 20 % high                                                 33.4 V
-pass hot-plug: 6S through ESC with 470 uF                                        24.6 V
-pass hot-plug: 6S through ESC without bulk cap                                   25.3 V
-pass hot-plug: 5S pack straight to the pads                                      26.5 V
-pass hot-plug: 4S pack straight to the pads                                      21.0 V
-pass hot-plug: 3S pack straight to the pads                                      15.5 V
+pass hot-plug: 6S pack straight to the pads                                      24.6 V, 55 A per transistor
+pass hot-plug: 6S, no capacitance loss with voltage                              24.5 V, 56 A per transistor
+pass hot-plug: 6S, strong capacitance loss                                       24.6 V, 55 A per transistor
+pass hot-plug: 6S on 1 m leads                                                   27.0 V, 37 A per transistor
+pass hot-plug: 6S on short thick leads                                           24.6 V, 66 A per transistor
+pass hot-plug: 6S full to 26.1 V, short thick leads, no capacitance loss         25.4 V, 68 A per transistor
+pass hot-plug: 6S, R16 20 % low                                                  24.6 V, 56 A per transistor
+pass hot-plug: 6S, R16 20 % high                                                 24.6 V, 54 A per transistor
+pass hot-plug: 6S through ESC with 470 uF                                        23.7 V, 20 A per transistor
+pass hot-plug: 6S through ESC without bulk cap                                   24.6 V, 58 A per transistor
+pass hot-plug: 5S pack straight to the pads                                      20.4 V, 46 A per transistor
+pass hot-plug: 4S pack straight to the pads                                      16.2 V, 36 A per transistor
+pass hot-plug: 3S pack straight to the pads                                      11.9 V, 27 A per transistor
+pass reversed: 6S reversed                                                       0.00 V at U1
+pass reversed: 6S reversed, lowest threshold                                     0.00 V at U1
+pass reversed: 6S reversed, short thick leads, lowest threshold                  0.00 V at U1
+pass reversed: 6S reversed on 1 m leads, lowest threshold                        0.00 V at U1
+pass reversed: 6S reversed through the ESC, lowest threshold                     0.00 V at U1
+pass reversed: 6S swapped for a reversed pack after 20 ms, typical threshold     3.52 V at U1
+FAIL reversed: 6S swapped for a reversed pack after 20 ms, lowest threshold      -0.95 V at U1
+pass reversed: 6S swapped for a reversed pack after 300 ms, lowest threshold     0.43 V at U1
+pass reversed: 6S swapped for a reversed pack after 1000 ms, lowest threshold    0.53 V at U1
 pass buck: 3S empty 0.5 A, coil peak                                             0.91 A
 pass buck: 3S empty 2.0 A, coil peak                                             2.41 A
 pass buck: 3S empty 3.0 A, coil peak                                             3.42 A
@@ -63,19 +73,19 @@ pass signals: Battery pin voltage at 6S full (25.2 V)                           
 pass signals: Current input: pin current if the ESC drives 5 V                   0.14 mA
 pass signals: Battery filter time constant                                       0.91 ms
 pass signals: Buzzer switch-off spike on Q1 (with D4)                            5.8 V
-pass copper: +5V, 2 A shared out over the ports                                  7.4 mV
-pass copper: +5V, 1.5 A at the far port (J5)                                     13.9 mV
-pass copper: Battery feed J10 -> buck, 6S 2 A out (0.45 A)                       66.0 mV
-pass copper: Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)                139.4 mV
-pass copper: Battery feed TP1 pad -> buck, 3S flat 1.5 A out                     19.7 mV
+pass copper: +5V, 2 A shared out over the ports                                  9.5 mV
+pass copper: +5V, 1.5 A at the far port (J5)                                     20.0 mV
+pass copper: Battery feed J10 -> buck, 6S 2 A out (0.45 A)                       87.0 mV
+pass copper: Battery feed J10 -> buck, 3S flat 1.5 A out (0.95 A)                196.4 mV
+pass copper: Battery feed TP1 pad -> buck, 3S flat 1.5 A out                     194.3 mV
 pass copper: Buck output to D2, 2 A                                              5.5 mV
-pass copper: GND return, 2 A ports -> battery                                    7.6 mV
-pass copper: +3V3 from the module to the SD card, 0.2 A                          2.0 mV
+pass copper: GND return, 2 A ports -> battery                                    8.2 mV
+pass copper: +3V3 from the module to the SD card, 0.2 A                          1.9 mV
 pass copper: Sensor rail to IMU and barometer, 10 mA                             0.4 mV
-pass heat: 2 A, 24 V, still air, 25 C                                            D2 116 C
-pass heat: 2 A, 24 V, light airflow, 25 C                                        D2 86 C
-pass heat: 2 A, 24 V, light airflow, 45 C                                        D2 106 C
-FAIL heat: 2 A, 24 V, still air, 45 C                                            D2 136 C
-pass heat: 1 A, 24 V, still air, 45 C                                            D2 88 C
-pass heat: 1.5 A, 24 V, still air, 45 C                                          D2 110 C
-FAIL heat: 3 A, 24 V, light airflow, 25 C                                        D2 129 C
+pass heat: 2 A, 24 V, still air, 25 C                                            D2 119 C
+pass heat: 2 A, 24 V, light airflow, 25 C                                        D2 88 C
+pass heat: 2 A, 24 V, light airflow, 45 C                                        D2 108 C
+FAIL heat: 2 A, 24 V, still air, 45 C                                            D2 139 C
+pass heat: 1 A, 24 V, still air, 45 C                                            D2 90 C
+pass heat: 1.5 A, 24 V, still air, 45 C                                          D2 113 C
+FAIL heat: 3 A, 24 V, light airflow, 25 C                                        D2 132 C

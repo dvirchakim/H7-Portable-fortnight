@@ -1,6 +1,6 @@
 [← Back to the main README](../../README.md)
 
-# One board for the Portenta H7 and X8 (rev 0.6)
+# One board for the Portenta H7 and X8 (since rev 0.6)
 
 The same board takes a Portenta H7 or a Portenta X8. Outline, mounting holes and connectors are identical
 (66.04 × 25.40 mm, connectors 17.15 mm from the USB edge and 43.18 mm apart), so either one

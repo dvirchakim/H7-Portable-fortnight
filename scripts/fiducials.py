@@ -41,7 +41,7 @@ for d in board.GetDrawings():                  # board-level silk text (USB, lab
 
 
 def free(li, x, y):
-    if not (BX0 + 2.5 <= x <= BX1 - 2.5 and BY0 + 2.5 <= y <= BY1 - 2.5):
+    if not (BX0 + 2.49 <= x <= BX1 - 2.49 and BY0 + 2.49 <= y <= BY1 - 2.49):      # 0.01: positions are rounded
         return False
     probe = dfm.Item('v', '', li, 'fid', c=(x, y), r=0.5)
     for it in items[li]:
@@ -79,8 +79,15 @@ for li, side in ((0, pcbnew.F_Cu), (3, pcbnew.B_Cu)):
         continue
     # thin the candidates, then pick the largest triangle (asymmetric by construction is checked below)
     pool = cands[::max(1, len(cands) // 400)]
-    best = None
-    for a, b, c in itertools.combinations(pool, 3):
+    best, hull = None, []
+    for run in (sorted(pool), sorted(pool, reverse=True)):     # the largest triangle has its corners on the convex hull
+        part = []
+        for p in run:
+            while len(part) > 1 and (part[-1][0] - part[-2][0]) * (p[1] - part[-2][1]) - (part[-1][1] - part[-2][1]) * (p[0] - part[-2][0]) < 0:
+                part.pop()
+            part.append(p)
+        hull += part
+    for a, b, c in itertools.combinations([p for p in pool if p in set(hull)], 3):
         area = abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2
         if best is None or area > best[0]:
             best = (area, (a, b, c))

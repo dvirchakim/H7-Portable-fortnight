@@ -22,4 +22,4 @@ USB-C, or the SWD pads.
 
 A first ArduPilot board definition (`PortentaH7-FCCarrier`; boots to board init on a bare H7, not yet run on the carrier) exists on a local ArduPilot branch, `portenta-h7-fc-carrier`; it is not in this repository yet.
 
-**To change before first use on rev 0.6:** RC moved to J7 (UART8) and the console to J6 (USART6). The branch still has them the other way round: use `SERIAL_ORDER USART6 USART1 UART8 UART4 UART7`.
+**To change before first use on rev 0.6 or later:** RC moved to J7 (UART8) and the console to J6 (USART6). The branch still has them the other way round: use `SERIAL_ORDER USART6 USART1 UART8 UART4 UART7`.

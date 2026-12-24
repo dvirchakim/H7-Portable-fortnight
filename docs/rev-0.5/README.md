@@ -14,6 +14,7 @@ past U1's 38 V limit. Rev 0.5 damps it.
 
 - C1, C2, C28 and R16 stand side by side between D1 and U1 on the bottom. Nothing is taller than the parts already there.
 - C1 and C3 stay straight on VBAT, so the buck still has its 10 µF input capacitor and hot-loop capacitor.
+- One big capacitor (100 µF 50 V) would damp it as well, but is about 10 mm tall on the side facing the ESC.
 - UART1_RX was moved by up to 0.1 mm to pass between C28 and R16.
 - The copper is recorded in `scripts/r05_damper.py`.
 
